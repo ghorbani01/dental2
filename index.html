@@ -1,0 +1,1394 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aurelia Dental — Hero</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#FFFFFF',
+        'on-background': '#141414',
+        'surface': '#F2F2F2',
+        'on-surface': '#141414',
+        'canvas': '#ECECEC',
+        'on-canvas': '#141414',
+        'ink': '#141414',
+        'text': '#2E2E2E',
+        'text-secondary': '#6E6E6E',
+        'text-muted': '#AFAFAF',
+        'text-muted-accessible': '#767676',
+        'border': '#EEEEEE',
+        'leader': '#E2E2E2',
+        'accent': '#D8EAEA',
+        'on-accent': '#141414',
+        'accent-hover': '#CBE2E2',
+        'accent-pressed': '#BED9D9',
+        'surface-hover': '#ECECEC',
+        'dot-active': '#707070',
+        'on-image': '#FFFFFF',
+        'error': '#A33A2B',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'xs': '8px',
+        'sm': '18px',
+        'md': '32px',
+        'lg': '52px',
+        'xl': '64px',
+        'pill': '999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'base': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '40px',
+        '3xl': '48px',
+        '4xl': '64px',
+        '5xl': '88px',
+        '6xl': '100px',
+        'grid-gap': '17px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'h1': ['"Poppins"', 'sans-serif'],
+        'h2': ['"Poppins"', 'sans-serif'],
+        'h3': ['"Poppins"', 'sans-serif'],
+        'h4': ['"Poppins"', 'sans-serif'],
+        'card': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'caption': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+      },
+      fontSize: {
+        'display': ['88px', { lineHeight: '1.02', letterSpacing: '-0.01em', fontWeight: '300' }],
+        'display-mobile': ['32px', { lineHeight: '1.08', letterSpacing: '-0.01em', fontWeight: '300' }],
+        'h1': ['52px', { lineHeight: '1.15', letterSpacing: '-0.005em', fontWeight: '300' }],
+        'h1-mobile': ['30px', { lineHeight: '1.18', letterSpacing: '-0.005em', fontWeight: '300' }],
+        'h2': ['36px', { lineHeight: '1.25', letterSpacing: '0em', fontWeight: '300' }],
+        'h2-mobile': ['26px', { lineHeight: '1.25', letterSpacing: '0em', fontWeight: '300' }],
+        'h3': ['32px', { lineHeight: '1.28', letterSpacing: '0em', fontWeight: '300' }],
+        'h4': ['24px', { lineHeight: '1.35', letterSpacing: '0em', fontWeight: '300' }],
+        'card-price': ['28px', { lineHeight: '1.2', letterSpacing: '0em', fontWeight: '300' }],
+        'body-lg': ['18px', { lineHeight: '1.55', letterSpacing: '0em', fontWeight: '400' }],
+        'body': ['16px', { lineHeight: '1.5', letterSpacing: '-0.01em', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '1.6', letterSpacing: '-0.01em', fontWeight: '400' }],
+        'caption': ['14px', { lineHeight: '1.4', letterSpacing: '0em', fontWeight: '400' }],
+        'label': ['13px', { lineHeight: '1.4', letterSpacing: '0em', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'fast': '180ms',
+        'normal': '320ms',
+        'slow': '600ms',
+      },
+      transitionDelay: {
+        'fast': '0ms',
+        'normal': '0ms',
+        'slow': '0ms',
+      },
+      transitionTimingFunction: {
+        'fast': 'cubic-bezier(0.2, 0, 0, 1)',
+        'normal': 'cubic-bezier(0.2, 0, 0, 1)',
+        'slow': 'cubic-bezier(0.4, 0, 0.2, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+  <style>
+    .cut-frame{position:relative;width:100%;aspect-ratio:739/340;clip-path:url(#cutFrame);-webkit-clip-path:url(#cutFrame);overflow:hidden}
+    .cut-frame-mirrored{position:relative;width:100%;aspect-ratio:739/340;clip-path:url(#cutFrameMirrored);-webkit-clip-path:url(#cutFrameMirrored);overflow:hidden}
+    .cut-frame img,.cut-frame-mirrored img{display:block;width:100%;height:100%;object-fit:cover}
+    .spec-row{display:grid;grid-template-columns:1fr auto;gap:16px;font-size:14px;line-height:28px}
+    .spec-row dt{color:#6E6E6E}
+    .spec-row dd{margin:0;color:#141414;text-align:right}
+    @media (min-width:1024px){
+      .creative-rail{--rail-pos:18%}
+      .creative-rail::before{content:"";position:absolute;top:24px;bottom:24px;right:0;width:1px;border-right:1px dashed #E2E2E2}
+      .creative-rail::after{content:"";position:absolute;right:-2px;top:var(--rail-pos);width:5px;height:44px;border-radius:999px;background-color:#BED9D9;box-shadow:0 0 0 6px #FFFFFF,0 0 0 7px #D8EAEA;transition:top 320ms cubic-bezier(0.2,0,0,1)}
+    }
+    .portrait-tooth{clip-path:url(#founderToothClip);-webkit-clip-path:url(#founderToothClip);aspect-ratio:460/520;overflow:hidden}
+    .portrait-tooth img{width:100%;height:100%;object-fit:cover;object-position:center 12%;display:block}
+    .q-badge{transition:transform 240ms cubic-bezier(0.2,0,0,1),background-color 180ms ease,color 180ms ease}
+    .q-badge-num{display:inline-block;transition:transform 240ms cubic-bezier(0.2,0,0,1)}
+    .stage-q-btn[aria-selected="true"] .q-badge{transform:rotate(45deg);background-color:#D8EAEA;color:#141414}
+    .stage-q-btn[aria-selected="true"] .q-badge-num{transform:rotate(-45deg)}
+    .map-cut-frame-mirrored{border-radius:8px 52px 52px 52px;overflow:hidden}
+    .map-tint{filter:grayscale(28%) contrast(0.95)}
+  </style>
+  <style>
+    /* No text selection, caret or I-beam cursor */
+    body{cursor:default;-webkit-user-select:none;user-select:none;caret-color:transparent}
+    /* Scroll hint: dots swell one after another, top to bottom */
+    .scroll-dots circle{transform-box:fill-box;transform-origin:center;animation:scrollDot 1.6s ease-in-out infinite}
+    .scroll-dots circle:nth-child(2){animation-delay:.18s}
+    .scroll-dots circle:nth-child(3){animation-delay:.36s}
+    .scroll-dots circle:nth-child(4){animation-delay:.54s}
+    @keyframes scrollDot{0%,50%,100%{transform:scale(1)}25%{transform:scale(2.2)}}
+    @media (prefers-reduced-motion:reduce){.scroll-dots circle{animation:none}}
+  </style>
+<style>
+@media (max-width:767px){
+  body{overflow-x:clip}
+  body>section:first-of-type{height:100vh!important;height:100svh!important;min-height:540px}
+  header>div{padding:0 20px!important;height:72px!important}
+  header nav{display:flex!important;position:relative}
+  header nav button{width:44px!important;height:44px!important}
+  header nav>div{position:absolute;top:calc(100% + 8px);right:0;flex-direction:column;align-items:flex-start!important;gap:0!important;width:200px;max-width:200px!important;padding:8px 20px!important;background:#fff;border-radius:18px;box-shadow:0 16px 40px rgba(20,20,20,.14);opacity:0!important;visibility:hidden;transform:translateY(-8px);pointer-events:none!important}
+  header nav>div a{display:block;width:100%;padding:12px 0}
+  header nav.open>div{opacity:1!important;visibility:visible;transform:none;pointer-events:auto!important}
+  body>section:first-of-type>div.z-20{padding:0 20px 24px!important;justify-content:flex-end!important}
+  body>section:first-of-type>div.z-20>div:nth-child(2){gap:14px!important}
+  body>section:first-of-type>div.z-20 footer,body>section:first-of-type>div.z-20>div:first-child{display:none}
+  body>section:first-of-type>svg{inset:auto 8px 24px auto!important;width:32px!important;height:90px!important}
+  .text-h1{font-size:36px!important}
+  .text-h2,.text-h3{font-size:26px!important}
+  section[id]{padding:56px 20px!important}
+  #spaces>div{gap:56px!important}
+  #spaces>div>div{gap:20px!important}
+  #treatments>div:first-child{margin-bottom:24px!important}
+  #treatments>div.grid{gap:8px!important}
+  #service-grid{grid-template-columns:1fr 1fr!important;gap:10px!important}
+  #service-grid>*{flex-direction:column;padding:16px!important}
+  #service-grid .text-caption{display:none}
+  #left-detail-rail{padding:16px 0 0!important;gap:20px!important}
+  #left-detail-rail+div{order:-1;padding:0!important}
+  .spec-row{gap:12px;font-size:13px}
+  #team .grid{gap:32px!important}
+  .portrait-tooth{max-width:300px;margin:0 auto!important}
+  .stage-q-btn{padding:16px!important}
+  #stage-title+div+p{font-size:16px!important}
+  #reviews-carousel-track{touch-action:pan-y}
+  .map-cut-frame-mirrored,.map-cut-frame-mirrored iframe{min-height:320px!important}
+  #find-us .lg\:col-span-5>div{padding:24px 20px!important;flex-wrap:wrap}
+  footer{padding:56px 20px 32px!important}
+  footer>div{gap:40px!important}
+  footer .border-t{flex-wrap:wrap}
+  footer li a{display:inline-block;padding:6px 0}
+}
+@media (max-width:767px) and (max-height:620px){
+  .text-h1{font-size:30px!important}
+}
+</style>
+<style>
+@media (max-width:767px){
+  #reviews-carousel-track{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+  .review-slide-card{gap:12px!important;min-width:0}
+  .review-slide-card .cut-frame{aspect-ratio:5/3}
+  .review-slide-card h3{font-size:15px!important}
+  .review-slide-card p{font-size:12px!important;line-height:1.55!important}
+  #reviews>div>div:first-child{position:relative}
+  #reviews>div>div:first-child>div:first-child>span{line-height:36px}
+  #reviews>div>div:first-child>div:last-child{position:absolute;top:0;right:0}
+  #reviews>div>div:first-child button{width:36px!important;height:36px!important}
+  #reviews h2{font-size:24px!important}
+
+  #find-us .lg\:col-span-5{display:grid!important;grid-template-columns:1fr 1fr;gap:12px!important}
+  #find-us .lg\:col-span-5>div:first-child{grid-column:1/-1}
+  #find-us .lg\:col-span-5>div:not(:first-child){flex-direction:column!important;align-items:flex-start!important;justify-content:space-between!important;flex-wrap:nowrap!important;gap:12px!important;padding:16px!important;min-width:0;border-radius:24px}
+  #find-us .lg\:col-span-5>div:not(:first-child) a.rounded-pill{padding:8px 14px!important;font-size:13px}
+  #find-us .lg\:col-span-5>div:not(:first-child) p{font-size:14px}
+
+  #team .lg\:col-span-7{align-items:center!important;text-align:center;padding-left:0!important}
+  #team .lg\:col-span-7 .h-px{margin:0 auto}
+  #team .lg\:col-span-7>div:last-child{justify-content:center}
+
+  #spaces>div>div{align-items:center!important;text-align:center}
+  #spaces figure{width:80%!important}
+  #spaces figure+div{align-items:center!important}
+}
+</style>
+<style>
+@media (max-width:767px){
+  body>section:first-of-type>img{top:0!important;left:0!important;width:100%!important;height:100%!important;object-position:62% center;clip-path:url(#windows-m)!important;-webkit-clip-path:url(#windows-m)!important}
+  body>section:first-of-type>div.z-20{justify-content:flex-start!important;padding:0 20px!important}
+  header nav{background:rgba(255,255,255,.88)!important}
+}
+@media (max-width:767px) and (max-height:700px){
+  body>section:first-of-type>div.z-20>div:nth-child(2){gap:10px!important}
+  body>section:first-of-type h1{font-size:30px!important}
+  body>section:first-of-type p{font-size:13px!important;line-height:1.5!important}
+  body>section:first-of-type [data-component-id="button-primary"]{height:46px!important}
+}
+</style>
+<style>
+@media (max-width:767px){
+  body>section:first-of-type>img{top:auto!important;bottom:0!important;height:70%!important;width:calc(100% + 3px)!important;max-width:none!important}
+  body>section:first-of-type>div.z-20>div:nth-child(2){gap:14px!important}
+  body>section:first-of-type h1{font-size:36px!important;line-height:1.12!important}
+  body>section:first-of-type p{font-size:13px!important;line-height:1.5!important}
+  body>section:first-of-type [data-component-id="button-primary"]{height:44px!important}
+  body>section:first-of-type .pt-xs{padding-top:0!important}
+  /* footer: two link columns side by side, copyright and Back to top on one row */
+  footer.bg-accent .sm\:grid-cols-2{grid-template-columns:max-content minmax(0,1fr)!important;column-gap:clamp(24px,8vw,36px)!important;align-items:start}
+  footer.bg-accent .sm\:grid-cols-2 a{font-size:min(13px,3.4vw)}
+  footer.bg-accent .sm\:grid-cols-2 ul,footer.bg-accent .sm\:grid-cols-2>div{gap:4px!important}
+  footer.bg-accent .sm\:grid-cols-2 li a,footer.bg-accent .sm\:grid-cols-2>div>a{display:flex;align-items:center;height:32px;padding:0}
+  footer.bg-accent .border-t{flex-wrap:nowrap!important;align-items:center!important;gap:10px!important}
+  footer.bg-accent .border-t>span{min-width:0;font-size:11px!important}
+  footer.bg-accent .border-t>a{flex:none;white-space:nowrap}
+}
+</style>
+<style>
+.m-menu{display:none}
+@media (max-width:767px){
+  header nav>div:not(.m-menu){display:none!important}
+  header>div>a{transition:opacity .25s ease .15s,visibility 0s .15s}
+  header>div:has(nav.open)>a{opacity:0!important;visibility:hidden;transition:opacity .15s ease,visibility 0s .15s}
+  /* links sit in the top bar, between the left edge and the menu button */
+  header nav>div.m-menu{display:flex;flex-direction:row!important;justify-content:flex-start;align-items:center!important;top:0;bottom:0;right:calc(100% + 0px);width:calc(100vw - 92px);max-width:none!important;padding:0!important;gap:28px!important;background:none;box-shadow:none;border-radius:0;transform:none;transition:visibility 0s .25s}
+  header nav.open>div.m-menu{transition:none}
+  /* each word rises out of its own baseline, left to right */
+  header nav>div.m-menu a{width:auto;padding:12px 0;color:#141414;font-size:14px;white-space:nowrap;opacity:0;clip-path:inset(0 0 100% 0);transform:translateY(12px);transition:opacity .18s ease,transform .22s ease,clip-path .22s ease}
+  header nav.open>div.m-menu a{opacity:1;clip-path:inset(0 0 0 0);transform:none;transition:opacity .3s ease,transform .45s cubic-bezier(.16,1,.3,1),clip-path .45s cubic-bezier(.16,1,.3,1)}
+  header nav.open>div.m-menu a:nth-child(1){transition-delay:.1s}
+  header nav.open>div.m-menu a:nth-child(2){transition-delay:.17s}
+  header nav.open>div.m-menu a:nth-child(3){transition-delay:.24s}
+  /* hero button stays still when tapped */
+  body>section:first-of-type [data-component-id="button-primary"]{transform:none!important;transition:background-color .18s ease!important}
+}
+@media (prefers-reduced-motion:reduce){header nav>div.m-menu a{transition:none!important}}
+</style>
+</head>
+<body class="bg-background text-text font-body antialiased m-0">
+
+  <section class="relative w-full h-screen overflow-hidden bg-background">
+    <!-- Floating Blissful Design System Top Bar -->
+    <header class="absolute top-0 inset-x-0 z-30">
+      <div class="w-full px-3xl h-24 flex items-center justify-between">
+        <a href="#" class="inline-flex items-center gap-md text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 rounded-sm">
+          <span class="w-9 h-9 rounded-pill bg-surface text-ink inline-flex items-center justify-center">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="smile" class="lucide lucide-smile w-4 h-4" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M8 14s1.5 2 4 2 4-2 4-2"></path><line x1="9" x2="9.01" y1="9" y2="9"></line><line x1="15" x2="15.01" y1="9" y2="9"></line></svg>
+          </span>
+          <span data-design-text-token="label" class="font-label text-label tracking-widest uppercase text-ink">AURELIA DENTAL</span>
+        </a>
+
+        <nav aria-label="Primary" class="group hidden md:flex items-center bg-background/10 backdrop-blur-sm p-xs rounded-pill">
+          <div class="flex items-center gap-xl max-w-0 opacity-0 overflow-hidden pointer-events-none transition-all duration-300 ease-out group-hover:max-w-[420px] group-hover:opacity-100 group-hover:pointer-events-auto group-hover:pl-lg group-hover:pr-md group-focus-within:max-w-[420px] group-focus-within:opacity-100 group-focus-within:pointer-events-auto group-focus-within:pl-lg group-focus-within:pr-md">
+            <a href="#treatments" class="font-body text-body text-ink whitespace-nowrap transition-opacity duration-fast ease-fast hover:opacity-60">
+              <span data-design-text-token="body">Services</span>
+            </a>
+            <a href="#cosmetic" class="font-body text-body text-ink whitespace-nowrap transition-opacity duration-fast ease-fast hover:opacity-60">
+              <span data-design-text-token="body">Cosmetic</span>
+            </a>
+            <a href="#team" class="font-body text-body text-ink whitespace-nowrap transition-opacity duration-fast ease-fast hover:opacity-60">
+              <span data-design-text-token="body">Team</span>
+            </a>
+            <a href="#journal" class="font-body text-body text-ink whitespace-nowrap transition-opacity duration-fast ease-fast hover:opacity-60">
+              <span data-design-text-token="body">Journal</span>
+            </a>
+          </div>
+
+          <div class="m-menu">
+            <a href="#treatments">Services</a>
+            <a href="#team">Team</a>
+            <a href="#find-us">Contact</a>
+          </div>
+
+          <button type="button" aria-label="Menu" class="w-9 h-9 rounded-pill inline-flex items-center justify-center text-ink transition-opacity duration-fast ease-fast hover:opacity-70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="menu" class="lucide lucide-menu w-5 h-5" aria-hidden="true"><path d="M4 12h16"></path><path d="M4 18h16"></path><path d="M4 6h16"></path></svg>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Right-side Hero Photography clipped into the exact 3 geometric windows -->
+    <img src="images/image_1.png" alt="Smiling woman with healthy natural teeth inside a modern dental clinic" class="absolute top-0 h-full object-cover object-center" style="left:16.94915%;width:83.05085%;clip-path:url(#windows-img);-webkit-clip-path:url(#windows-img);">
+
+    <!-- Exact 3-window clipPath + right-side on-image controls -->
+    <svg viewBox="0 0 1062 600" preserveAspectRatio="xMaxYMax meet" xmlns="http://www.w3.org/2000/svg" class="pointer-events-none absolute inset-0 w-full h-full z-10">
+      <defs>
+        <clipPath id="windows-img" clipPathUnits="objectBoundingBox">
+          <path d="M 0.163265 0.143333 A 0.085034 0.125 0 0 1 0.163265 -0.033333 L 0.226757 -0.126667 H 0.612245 V -0.023333 L 0.391156 0.301667 A 0.085034 0.125 0 0 1 0.270975 0.301667 Z"></path>
+          <path d="M 0.026077 1.081667 A 0.085034 0.125 0 0 1 0.026077 0.905 L 0.583900 0.085 A 0.085034 0.125 0 0 1 0.704082 0.085 L 1.065760 0.616667 V 1.1 H 0.038549 Z"></path>
+          <path d="M 0.696145 0 L 1 0.446667 V 0 Z"></path>
+        </clipPath>
+      <clipPath id="windows-m" clipPathUnits="objectBoundingBox">
+          <path d="M0 .42L.52 .2H.68L1 .5V1H0Z"></path>
+          <path d="M.73 .2H1V.45Z"></path>
+        </clipPath>
+      </defs>
+      <g class="scroll-dots" fill="#FFFFFF">
+        <circle cx="1014" cy="483" r="1.4"></circle>
+        <circle cx="1014" cy="497" r="1.4"></circle>
+        <circle cx="1014" cy="513" r="1.4"></circle>
+        <circle cx="1014" cy="527" r="1.4"></circle>
+      </g>
+      <rect x="1008" y="542" width="12" height="19" rx="6" fill="none" stroke="#FFFFFF" stroke-width="1.4"></rect>
+      <circle cx="1014" cy="552" r="1.4" fill="#FFFFFF"></circle>
+    </svg>
+
+    <!-- Left-side Content Column styled with Blissful Design System -->
+    <div class="relative z-20 h-full w-full px-3xl py-2xl flex flex-col justify-between">
+      <div aria-hidden="true"></div>
+
+      <!-- Main Hero Copy & Primary Accent CTA -->
+      <div class="max-w-[380px] flex flex-col items-start gap-lg">
+        <h1 data-design-text-token="h1" class="font-h1 text-h1 text-ink text-balance">
+          Your smile,<br>our craft
+        </h1>
+
+        <span class="w-7 h-1 bg-ink" aria-hidden="true"></span>
+
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary max-w-[300px] text-pretty">
+          Precision cosmetic &amp; restorative care.<br>
+          Your natural smile deserves light,<br>
+          healthy teeth crafted to last a lifetime.
+        </p>
+
+        <div class="pt-xs">
+          <!-- COMPONENT: button-primary -->
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="h-14 px-lg rounded-sm bg-accent text-on-accent font-body text-body-lg inline-flex items-center justify-center transition-colors duration-fast ease-fast hover:bg-accent-hover active:bg-accent-pressed active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2">
+            <span data-design-text-token="body-lg">Contact us</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Bottom Clinic Hours Meta -->
+      <footer>
+        
+      </footer>
+    </div>
+  </section>
+
+  <!-- Signature Diagonal-Cut ClipPath (exact geometry) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <clipPath id="cutFrame" clipPathUnits="objectBoundingBox">
+      <path transform="translate(1 0) scale(-0.00135318 0.00294118)" d="M156 0 H717 Q739 0 739 22 V190 Q739 208 726 221 L620 327 Q607 340 589 340 H22 Q0 340 0 318 V156 Q0 138 13 125 L125 13 Q138 0 156 0 Z"></path>
+    </clipPath>
+    <clipPath id="cutFrameMirrored" clipPathUnits="objectBoundingBox">
+      <path transform="scale(0.00135318 0.00294118)" d="M156 0 H717 Q739 0 739 22 V190 Q739 208 726 221 L620 327 Q607 340 589 340 H22 Q0 340 0 318 V156 Q0 138 13 125 L125 13 Q138 0 156 0 Z"></path>
+    </clipPath>
+  </svg>
+
+  <!-- Clinic Spaces Section (4 alternating signature cut-frame photos) -->
+  <section id="spaces" class="overflow-hidden w-full bg-background py-5xl px-3xl md:px-6xl">
+    <div class="w-full flex flex-col gap-6xl">
+      
+
+      <!-- 01: Right -->
+      <div class="flex flex-col md:flex-row-reverse md:justify-between items-start md:items-center gap-3xl">
+        <figure class="cut-frame-mirrored m-0 w-full md:w-[49%] shrink-0">
+          <img src="images/image_2.png" alt="Calm modern dental clinic reception and lounge with warm oak desk and sage walls">
+        </figure>
+        <div class="flex flex-col items-start gap-sm max-w-[300px]">
+          <h3 data-design-text-token="h3" class="font-h3 text-h3 text-ink">Warm arrival &amp; lounge</h3>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary text-pretty">Natural daylight, travertine stone, and unhurried hospitality from the moment you step inside.</p>
+        </div>
+      </div>
+
+      <!-- 02: Left -->
+      <div class="flex flex-col md:flex-row md:justify-between items-start md:items-center gap-3xl">
+        <figure class="cut-frame m-0 w-full md:w-[49%] shrink-0">
+          <img src="images/image_3.png" alt="Serene dental treatment suite with minimalist cream chair and walnut cabinetry">
+        </figure>
+        <div class="flex flex-col items-start gap-sm max-w-[300px]">
+          <h3 data-design-text-token="h3" class="font-h3 text-h3 text-ink">Quiet precision care</h3>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary text-pretty">Acoustic-insulated rooms paired with ergonomic seating and soft diffused window light.</p>
+        </div>
+      </div>
+
+      <!-- 03: Right -->
+      <div class="flex flex-col md:flex-row-reverse md:justify-between items-start md:items-center gap-3xl">
+        <figure class="cut-frame-mirrored m-0 w-full md:w-[49%] shrink-0">
+          <img src="images/image_4.png" alt="Modern digital dental diagnostics studio with warm wood desk and terracotta wall">
+        </figure>
+        <div class="flex flex-col items-start gap-sm max-w-[300px]">
+          <h3 data-design-text-token="h3" class="font-h3 text-h3 text-ink">3D smile diagnostics</h3>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary text-pretty">Low-dose digital imaging and optical scanning for predictable, tailored treatment plans.</p>
+        </div>
+      </div>
+
+      <!-- 04: Right -->
+      
+    </div>
+  </section>
+
+  <!-- Treatments Split Selector Section -->
+  <section id="treatments" class="w-full bg-background py-5xl px-3xl md:px-6xl">
+    <div class="flex flex-col items-center text-center gap-xs mb-3xl">
+      <h3 data-design-text-token="h3" class="font-h3 text-h3 text-ink">Choose a treatment</h3>
+      <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Select a procedure to view timeframe, pricing, and details</p>
+    </div>
+
+    <div class="w-full grid grid-cols-1 lg:grid-cols-12 gap-2xl items-stretch">
+
+      <!-- Left Calm Intro + Direct Treatment Details -->
+      <div id="left-detail-rail" class="lg:col-span-5 relative creative-rail bg-transparent py-lg md:py-xl lg:pr-3xl flex flex-col justify-between gap-2xl" style="--rail-pos: 18%;">
+        <div class="flex flex-col items-start gap-lg">
+          <div class="flex flex-col gap-sm">
+            <h2 id="detail-title" data-design-text-token="h2" class="font-h2 text-h2 text-ink text-balance">Dental implants</h2>
+            <p id="detail-desc" data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary text-pretty">3D-guided titanium and ceramic root replacements engineered for natural bite strength and long-term jawbone preservation. Using CBCT digital planning, the implant integrates smoothly before being topped with a custom-shaded porcelain crown.</p>
+          </div>
+        </div>
+
+        <!-- Duration & Price Range directly on surface -->
+        <div class="flex flex-col gap-lg">
+          <dl class="flex flex-col gap-xs pt-md border-t border-border">
+            <div class="spec-row">
+              <dt>Timeframe</dt>
+              <dd id="detail-duration" class="tabular-nums">60 – 90 min · 3–4 mo healing</dd>
+            </div>
+            <div class="spec-row">
+              <dt>Price range</dt>
+              <dd id="detail-price" class="tabular-nums">$2,200 – $3,800</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+
+      <!-- Right Interactive 2x3 Treatment Selector Grid -->
+      <div class="lg:col-span-7 bg-background py-lg md:py-xl flex flex-col justify-center">
+        <div id="service-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-base">
+
+          <!-- 1. Tooth Filling -->
+          <button type="button" data-service="filling" class="service-card relative text-left rounded-sm p-lg bg-surface border hover:bg-surface-hover transition-colors duration-fast flex items-start gap-md border-transparent">
+            <div class="icon-box w-10 h-10 rounded-xs flex items-center justify-center shrink-0 bg-background text-text-secondary">
+              <svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M32 14C28.5 14 25 9.5 19 9.5C12 9.5 9 15 9 21.5C9 27 11.5 30 13.5 34.5C15.5 39 15 45 16.5 50C17.6 54.5 19 57 21.5 57C25 57 25 50 26.5 45C27.6 41.3 29 39 32 39S36.4 41.3 37.5 45C39 50 39 57 42.5 57C45 57 46.4 54.5 47.5 50C49 45 48.5 39 50.5 34.5C52.5 30 55 27 55 21.5C55 15 52 9.5 45 9.5C39 9.5 35.5 14 32 14Z"></path>
+                <path d="M19 19.5C22 17 26 19 29 21C31 22 33 22 35 21C38 19 42 17 45 19.5C46 23 43 25 40 26C37 27 37 31 32 31S27 27 24 26C21 25 18 23 19 19.5Z" fill="currentColor" fill-opacity=".14"></path>
+                <path d="M24 22.5C27 23.5 29 25 32 25S37 23.5 40 22.5M32 25V28" stroke-width="1.3"></path>
+              </svg>
+            </div>
+            <div class="flex flex-col gap-xs">
+              <span data-design-text-token="body" class="font-body text-body text-ink">Tooth filling</span>
+              <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary">Natural-shade composite restoration</span>
+            </div>
+          </button>
+
+          <!-- 2. Dental Implants (Active by default) -->
+          <button type="button" data-service="implants" class="service-card relative text-left rounded-sm p-lg bg-surface border hover:bg-surface-hover transition-colors duration-fast flex items-start gap-md border-accent-pressed">
+            <div class="icon-box w-10 h-10 rounded-xs flex items-center justify-center shrink-0 bg-accent text-on-accent">
+              <svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 7C14 7 11.5 11 12.5 16C13.3 20 15.5 22 17 25Q18 27 21 27H43Q46 27 47 25C48.5 22 50.7 20 51.5 16C52.5 11 50 7 44 7C39 7 36 10 32 10S25 7 20 7Z"></path>
+                <path d="M28 27L27 33H37L36 27M23.5 33H40.5"></path>
+                <path d="M25 33L28.5 55Q29.5 59 32 59T35.5 55L39 33"></path>
+                <path d="M22.5 40L40 37M24 46L39 43M25.5 52L37 49.500" stroke-width="1.6"></path>
+                <path d="M4 34Q13 31 20 36M60 34Q51 31 44 36" stroke-width="1.3"></path>
+              </svg>
+            </div>
+            <div class="flex flex-col gap-xs">
+              <span data-design-text-token="body" class="font-body text-body text-ink">Dental implants</span>
+              <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary">3D-guided permanent root replacement</span>
+            </div>
+          </button>
+
+          <!-- 3. Root Canal Therapy -->
+          <button type="button" data-service="root-canal" class="service-card relative text-left rounded-sm p-lg bg-surface border hover:bg-surface-hover transition-colors duration-fast flex items-start gap-md border-transparent">
+            <div class="icon-box w-10 h-10 rounded-xs flex items-center justify-center shrink-0 bg-background text-text-secondary">
+              <svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M32 14C28.5 14 25 9.5 19 9.5C12 9.5 9 15 9 21.5C9 27 11.5 30 13.5 34.5C15.5 39 15 45 16.5 50C17.6 54.5 19 57 21.5 57C25 57 25 50 26.5 45C27.6 41.3 29 39 32 39S36.4 41.3 37.5 45C39 50 39 57 42.5 57C45 57 46.4 54.5 47.5 50C49 45 48.5 39 50.5 34.5C52.5 30 55 27 55 21.5C55 15 52 9.5 45 9.5C39 9.5 35.5 14 32 14Z"></path>
+                <path d="M22 20L26 23Q32 19.500 38 23L42 20C42 26 41 30 38.500 32.500C39.500 40 40.500 46 43 52C39 47 36.500 40 35 33.500Q32 31.500 29 33.500C27.500 40 25 47 21 52C23.500 46 24.500 40 25.500 32.500C23 30 22 26 22 20Z" fill="currentColor" fill-opacity=".14" stroke-width="1.3"></path>
+              </svg>
+            </div>
+            <div class="flex flex-col gap-xs">
+              <span data-design-text-token="body" class="font-body text-body text-ink">Root canal therapy</span>
+              <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary">Microscope-assisted nerve care</span>
+            </div>
+          </button>
+
+          <!-- 4. Orthodontics -->
+          <button type="button" data-service="orthodontics" class="service-card relative text-left rounded-sm p-lg bg-surface border hover:bg-surface-hover transition-colors duration-fast flex items-start gap-md border-transparent">
+            <div class="icon-box w-10 h-10 rounded-xs flex items-center justify-center shrink-0 bg-background text-text-secondary">
+              <svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="4.05" y="15.22" width="5" height="9" rx="2.10" stroke-width="1.2"></rect>
+                <rect x="9.95" y="15.69" width="5.6" height="11" rx="2.35" stroke-width="1.2"></rect>
+                <rect x="16.45" y="15.62" width="6.2" height="13" rx="2.60" stroke-width="1.2"></rect>
+                <rect x="23.55" y="14.82" width="8" height="15" rx="2.60" stroke-width="1.2"></rect>
+                <rect x="32.45" y="14.82" width="8" height="15" rx="2.60" stroke-width="1.2"></rect>
+                <rect x="41.35" y="15.62" width="6.2" height="13" rx="2.60" stroke-width="1.2"></rect>
+                <rect x="48.45" y="15.69" width="5.6" height="11" rx="2.35" stroke-width="1.2"></rect>
+                <rect x="54.95" y="15.22" width="5" height="9" rx="2.10" stroke-width="1.2"></rect>
+                <path d="M2 18.5L6.6 19.7L12.8 21.2L19.6 22.1L27.6 22.3L36.5 22.3L44.5 22.1L51.2 21.2L57.5 19.7L62 18.5" stroke-width=".9"></path>
+                <rect x="5.25" y="18.42" width="2.6" height="2.6" rx=".6" fill="currentColor" stroke="none"></rect>
+                <rect x="11.45" y="19.89" width="2.6" height="2.6" rx=".6" fill="currentColor" stroke="none"></rect>
+                <rect x="18.25" y="20.82" width="2.6" height="2.6" rx=".6" fill="currentColor" stroke="none"></rect>
+                <rect x="26.25" y="21.02" width="2.6" height="2.6" rx=".6" fill="currentColor" stroke="none"></rect>
+                <rect x="35.15" y="21.02" width="2.6" height="2.6" rx=".6" fill="currentColor" stroke="none"></rect>
+                <rect x="43.15" y="20.82" width="2.6" height="2.6" rx=".6" fill="currentColor" stroke="none"></rect>
+                <rect x="49.95" y="19.89" width="2.6" height="2.6" rx=".6" fill="currentColor" stroke="none"></rect>
+                <rect x="56.15" y="18.42" width="2.6" height="2.6" rx=".6" fill="currentColor" stroke="none"></rect>
+                <rect x="5.85" y="30.43" width="5" height="8" rx="2.10" stroke-width="1.2"></rect>
+                <rect x="11.75" y="32.06" width="5.6" height="10" rx="2.35" stroke-width="1.2"></rect>
+                <rect x="18.25" y="33.26" width="6" height="11" rx="2.52" stroke-width="1.2"></rect>
+                <rect x="25.15" y="33.92" width="6.4" height="11.5" rx="2.60" stroke-width="1.2"></rect>
+                <rect x="32.45" y="33.92" width="6.4" height="11.5" rx="2.60" stroke-width="1.2"></rect>
+                <rect x="39.75" y="33.26" width="6" height="11" rx="2.52" stroke-width="1.2"></rect>
+                <rect x="46.65" y="32.06" width="5.6" height="10" rx="2.35" stroke-width="1.2"></rect>
+                <rect x="53.15" y="30.43" width="5" height="8" rx="2.10" stroke-width="1.2"></rect>
+                <path d="M2 33.2L8.3 34.4L14.6 37.1L21.2 38.8L28.3 39.7L35.7 39.7L42.8 38.8L49.4 37.1L55.6 34.4L62 33.2" stroke-width=".9"></path>
+                <rect x="7.05" y="33.13" width="2.6" height="2.6" rx=".6" fill="currentColor" stroke="none"></rect>
+                <rect x="13.25" y="35.76" width="2.6" height="2.6" rx=".6" fill="currentColor" stroke="none"></rect>
+                <rect x="19.95" y="37.46" width="2.6" height="2.6" rx=".6" fill="currentColor" stroke="none"></rect>
+                <rect x="27.05" y="38.37" width="2.6" height="2.6" rx=".6" fill="currentColor" stroke="none"></rect>
+                <rect x="34.35" y="38.37" width="2.6" height="2.6" rx=".6" fill="currentColor" stroke="none"></rect>
+                <rect x="41.45" y="37.46" width="2.6" height="2.6" rx=".6" fill="currentColor" stroke="none"></rect>
+                <rect x="48.15" y="35.76" width="2.6" height="2.6" rx=".6" fill="currentColor" stroke="none"></rect>
+                <rect x="54.35" y="33.13" width="2.6" height="2.6" rx=".6" fill="currentColor" stroke="none"></rect>
+              </svg>
+            </div>
+            <div class="flex flex-col gap-xs">
+              <span data-design-text-token="body" class="font-body text-body text-ink">Orthodontics</span>
+              <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary">Clear aligners &amp; ceramic braces</span>
+            </div>
+          </button>
+
+          <!-- 5. Tooth Extraction -->
+          <button type="button" data-service="extraction" class="service-card relative text-left rounded-sm p-lg bg-surface border hover:bg-surface-hover transition-colors duration-fast flex items-start gap-md border-transparent">
+            <div class="icon-box w-10 h-10 rounded-xs flex items-center justify-center shrink-0 bg-background text-text-secondary">
+              <svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <g transform="translate(14.4 11) scale(.55)" stroke-width="3.3">
+                  <path d="M32 14C28.5 14 25 9.5 19 9.5C12 9.5 9 15 9 21.5C9 27 11.5 30 13.5 34.5C15.5 39 15 45 16.5 50C17.6 54.5 19 57 21.5 57C25 57 25 50 26.5 45C27.6 41.3 29 39 32 39S36.4 41.3 37.5 45C39 50 39 57 42.5 57C45 57 46.4 54.5 47.5 50C49 45 48.5 39 50.5 34.5C52.5 30 55 27 55 21.5C55 15 52 9.5 45 9.5C39 9.5 35.5 14 32 14Z"></path>
+                </g>
+                <path d="M32 13V3M28 7L32 3L36 7"></path>
+                <path d="M4 47C10 43 17 43 22 46C24 48 24 53 26 57C28 60 29.500 54 32 54S36 60 38 57C40 53 40 48 42 46C47 43 54 43 60 47"></path>
+                <path d="M19 24L15 22M19 31H14M45 24L49 22M45 31H50" stroke-width="1.3"></path>
+              </svg>
+            </div>
+            <div class="flex flex-col gap-xs">
+              <span data-design-text-token="body" class="font-body text-body text-ink">Tooth extraction</span>
+              <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary">Gentle wisdom &amp; surgical removal</span>
+            </div>
+          </button>
+
+          <!-- 6. Porcelain Veneers -->
+          <button type="button" data-service="veneers" class="service-card relative text-left rounded-sm p-lg bg-surface border hover:bg-surface-hover transition-colors duration-fast flex items-start gap-md border-transparent">
+            <div class="icon-box w-10 h-10 rounded-xs flex items-center justify-center shrink-0 bg-background text-text-secondary">
+              <svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14 13C14 9 18 8 25 8S37 9 37 13C37 25 35 33 34 43C33.500 51 31 55 25 55S17.500 51 17 43C16 33 14 25 14 13Z"></path>
+                <path d="M19 15C19 23 20 29 21 36" stroke-width="1.3"></path>
+                <path d="M41 17C45 17.500 47 19 47 22C47 32 45.500 38 44.500 46C44 52 42 55 38 56C41 51 41.500 46 42 40C43 32 43.500 24 41 17Z" fill="currentColor" fill-opacity=".14"></path>
+                <path d="M51 4Q52.500 11 59 12.500Q52.500 14 51 21Q49.500 14 43 12.500Q49.500 11 51 4Z" stroke-width="1.3"></path>
+              </svg>
+            </div>
+            <div class="flex flex-col gap-xs">
+              <span data-design-text-token="body" class="font-body text-body text-ink">Porcelain veneers</span>
+              <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary">Ultra-thin ceramic smile design</span>
+            </div>
+          </button>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Large Symmetrical Tooth Silhouette ClipPath -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <clipPath id="founderToothClip" clipPathUnits="objectBoundingBox">
+      <path transform="scale(0.00217391 0.00192308)" d="M230 56 C198 56 172 18 128 18 C64 18 32 76 32 146 C32 220 62 276 80 342 C96 400 100 458 118 488 C128 504 146 504 158 488 C182 454 184 378 210 350 C218 341 224 338 230 338 C236 338 242 341 250 350 C276 378 278 454 302 488 C314 504 332 504 342 488 C360 458 364 400 380 342 C398 276 428 220 428 146 C428 76 396 18 332 18 C288 18 262 56 230 56 Z"></path>
+    </clipPath>
+  </svg>
+
+  <!-- Founder / Lead Dentist Section -->
+  <section id="team" class="relative w-full bg-accent overflow-hidden py-5xl px-3xl md:px-6xl">
+    <!-- Restyled White SVG Silk-Contour Lines & Mist Halos (flat top & bottom edges) -->
+    <svg class="pointer-events-none absolute inset-0 w-full h-full block" viewBox="0 0 1440 720" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <filter id="teamWhiteHalo" x="-20%" y="-20%" width="140%" height="140%">
+          <feGaussianBlur stdDeviation="30"></feGaussianBlur>
+        </filter>
+        <filter id="teamLineGlow" x="-10%" y="-10%" width="120%" height="120%">
+          <feGaussianBlur stdDeviation="5"></feGaussianBlur>
+        </filter>
+      </defs>
+
+      <!-- Soft white mist halos bridging flat top & bottom edges + portrait aura -->
+      <ellipse cx="320" cy="360" rx="255" ry="255" fill="#FFFFFF" fill-opacity="0.6" filter="url(#teamWhiteHalo)"></ellipse>
+      <ellipse cx="980" cy="20" rx="380" ry="110" fill="#FFFFFF" fill-opacity="0.52" filter="url(#teamWhiteHalo)"></ellipse>
+      <ellipse cx="340" cy="705" rx="360" ry="110" fill="#FFFFFF" fill-opacity="0.52" filter="url(#teamWhiteHalo)"></ellipse>
+      <ellipse cx="1280" cy="540" rx="220" ry="190" fill="#FFFFFF" fill-opacity="0.32" filter="url(#teamWhiteHalo)"></ellipse>
+
+      <!-- Soft ribbon halo following the parallel contour flow -->
+      <path d="M1080,-20 C960,180 780,310 540,420 C340,512 180,600 80,740" fill="none" stroke="#FFFFFF" stroke-width="72" stroke-opacity="0.3" filter="url(#teamWhiteHalo)"></path>
+
+      <!-- Parallel Silk-Contour Ripples (solid, dashed, and micro-dotted lines) -->
+      <path d="M1080,0 C960,190 780,315 540,422 C345,510 190,595 95,720" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-opacity="0.35" filter="url(#teamLineGlow)"></path>
+      <path d="M1080,0 C960,190 780,315 540,422 C345,510 190,595 95,720" fill="none" stroke="#FFFFFF" stroke-width="1.35" stroke-opacity="0.9"></path>
+
+      <path d="M1140,0 C1015,200 830,330 585,442 C385,532 225,612 145,720" fill="none" stroke="#FFFFFF" stroke-width="1" stroke-dasharray="6 8" stroke-opacity="0.7"></path>
+      <path d="M1200,0 C1070,210 880,345 630,462 C425,555 265,628 195,720" fill="none" stroke="#FFFFFF" stroke-width="0.9" stroke-opacity="0.45"></path>
+      <path d="M1020,0 C905,180 730,300 495,402 C305,485 155,575 45,720" fill="none" stroke="#FFFFFF" stroke-width="1.2" stroke-dasharray="1.5 7" stroke-linecap="round" stroke-opacity="0.65"></path>
+      <path d="M960,0 C850,170 680,285 450,382 C265,460 120,555 -10,720" fill="none" stroke="#FFFFFF" stroke-width="0.85" stroke-opacity="0.35"></path>
+
+      <!-- Architectural rounded-corner hairline accent connecting top-left to bottom-right -->
+      <path d="M180,0 L180,76 Q180,116 220,116 L540,116" fill="none" stroke="#FFFFFF" stroke-width="1" stroke-opacity="0.45"></path>
+      <path d="M1260,720 L1260,644 Q1260,604 1220,604 L920,604" fill="none" stroke="#FFFFFF" stroke-width="1" stroke-dasharray="4 6" stroke-opacity="0.5"></path>
+    </svg>
+
+    <div class="relative z-10 w-full grid grid-cols-1 lg:grid-cols-12 gap-4xl items-center">
+      <!-- Left: Large Tooth-Framed Portrait -->
+      <div class="lg:col-span-5 flex flex-col items-center">
+        <div class="relative w-full max-w-[420px]">
+          <figure class="portrait-tooth m-0 w-full bg-surface relative">
+            <img src="images/image_5.png" alt="Dr. Elena Vance, DDS, Founder and Lead Cosmetic Dentist at Aurelia Dental">
+          </figure>
+        </div>
+      </div>
+
+      <!-- Right: Editorial Bio & Instagram -->
+      <div class="lg:col-span-7 lg:pl-3xl flex flex-col items-start gap-xl">
+        
+
+        <div class="flex flex-col gap-base">
+          <h2 data-design-text-token="h2" class="font-h2 text-h2 text-ink text-balance">Dr. Elena Vance</h2>
+          <div class="w-12 h-px bg-ink"></div>
+        </div>
+
+        <p class="font-body text-body-lg text-text max-w-[520px] text-pretty">
+          Trained in restorative prosthodontics and biomimetic aesthetics, Dr. Vance founded Aurelia Dental around a simple conviction: precision care should feel unhurried, conservative, and quietly human.
+        </p>
+
+        <div class="pt-sm flex flex-wrap items-center gap-lg">
+          <a href="https://instagram.com/drelenavance" target="_blank" rel="noopener noreferrer" class="py-sm text-ink font-body text-body inline-flex items-center gap-md transition-opacity duration-fast ease-fast hover:opacity-70">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+            </svg>
+            <span>@drelenavance</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Patient FAQ Interactive Stage Section -->
+  <section id="faq" class="w-full bg-background py-5xl px-3xl md:px-6xl">
+    <div class="w-full flex flex-col gap-3xl">
+
+      <!-- Header -->
+      <div class="flex flex-col items-center text-center gap-xs">
+        <h2 data-design-text-token="h3" class="font-h3 text-h3 text-ink">Select a question</h2>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Select a topic to read about our gentle, conservative care</p>
+      </div>
+
+      <!-- 12-Col Split Stage -->
+      <div class="w-full grid grid-cols-1 lg:grid-cols-12 gap-xl items-stretch">
+
+        <!-- Left 5-Col Question Selector Stack -->
+        <div id="stage-questions" class="lg:col-span-5 flex flex-col gap-sm">
+
+          <button type="button" data-faq="0" aria-selected="true" class="stage-q-btn w-full text-left rounded-sm p-lg bg-surface border border-accent-pressed hover:bg-surface-hover transition-colors duration-fast flex items-center justify-between gap-md">
+            <div class="flex items-center gap-md">
+              <span class="q-badge w-10 h-10 rounded-xs bg-background text-ink font-caption text-caption inline-flex items-center justify-center shrink-0 tabular-nums"><span class="q-badge-num">1</span></span>
+              <span class="font-body text-body text-ink">What makes biomimetic dentistry different?</span>
+            </div>
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="chevron-right" class="lucide lucide-chevron-right w-4 h-4 text-ink shrink-0"><path d="m9 18 6-6-6-6"></path></svg>
+          </button>
+
+          <button type="button" data-faq="1" aria-selected="false" class="stage-q-btn w-full text-left rounded-sm p-lg bg-surface border border-transparent hover:bg-surface-hover transition-colors duration-fast flex items-center justify-between gap-md">
+            <div class="flex items-center gap-md">
+              <span class="q-badge w-10 h-10 rounded-xs bg-background text-text-secondary font-caption text-caption inline-flex items-center justify-center shrink-0 tabular-nums"><span class="q-badge-num">2</span></span>
+              <span class="font-body text-body text-ink">How white will my teeth look after whitening?</span>
+            </div>
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="chevron-right" class="lucide lucide-chevron-right w-4 h-4 text-text-muted-accessible shrink-0"><path d="m9 18 6-6-6-6"></path></svg>
+          </button>
+
+          <button type="button" data-faq="2" aria-selected="false" class="stage-q-btn w-full text-left rounded-sm p-lg bg-surface border border-transparent hover:bg-surface-hover transition-colors duration-fast flex items-center justify-between gap-md">
+            <div class="flex items-center gap-md">
+              <span class="q-badge w-10 h-10 rounded-xs bg-background text-text-secondary font-caption text-caption inline-flex items-center justify-center shrink-0 tabular-nums"><span class="q-badge-num">3</span></span>
+              <span class="font-body text-body text-ink">Is clear aligner therapy right for adults?</span>
+            </div>
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="chevron-right" class="lucide lucide-chevron-right w-4 h-4 text-text-muted-accessible shrink-0"><path d="m9 18 6-6-6-6"></path></svg>
+          </button>
+
+          <button type="button" data-faq="3" aria-selected="false" class="stage-q-btn w-full text-left rounded-sm p-lg bg-surface border border-transparent hover:bg-surface-hover transition-colors duration-fast flex items-center justify-between gap-md">
+            <div class="flex items-center gap-md">
+              <span class="q-badge w-10 h-10 rounded-xs bg-background text-text-secondary font-caption text-caption inline-flex items-center justify-center shrink-0 tabular-nums"><span class="q-badge-num">4</span></span>
+              <span class="font-body text-body text-ink">What if I haven’t seen a dentist in years?</span>
+            </div>
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="chevron-right" class="lucide lucide-chevron-right w-4 h-4 text-text-muted-accessible shrink-0"><path d="m9 18 6-6-6-6"></path></svg>
+          </button>
+
+          <button type="button" data-faq="4" aria-selected="false" class="stage-q-btn w-full text-left rounded-sm p-lg bg-surface border border-transparent hover:bg-surface-hover transition-colors duration-fast flex items-center justify-between gap-md">
+            <div class="flex items-center gap-md">
+              <span class="q-badge w-10 h-10 rounded-xs bg-background text-text-secondary font-caption text-caption inline-flex items-center justify-center shrink-0 tabular-nums"><span class="q-badge-num">5</span></span>
+              <span class="font-body text-body text-ink">Do you replace old silver amalgam fillings?</span>
+            </div>
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="chevron-right" class="lucide lucide-chevron-right w-4 h-4 text-text-muted-accessible shrink-0"><path d="m9 18 6-6-6-6"></path></svg>
+          </button>
+
+        </div>
+
+        <!-- Right 7-Col Calm Accent Answer Stage with Subtle White SVG Contours -->
+        <div class="lg:col-span-7 relative rounded-md bg-accent overflow-hidden p-2xl md:p-3xl flex flex-col justify-center">
+          <svg class="pointer-events-none absolute inset-0 w-full h-full block" viewBox="0 0 800 500" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M540,0 C480,140 360,260 180,360 C90,410 30,455 0,500" fill="none" stroke="#FFFFFF" stroke-width="1.25" stroke-opacity="0.7"></path>
+            <path d="M620,0 C550,160 420,285 240,395 C145,452 75,480 40,500" fill="none" stroke="#FFFFFF" stroke-width="1" stroke-dasharray="5 7" stroke-opacity="0.55"></path>
+            <circle cx="680" cy="110" r="140" fill="#FFFFFF" fill-opacity="0.22"></circle>
+          </svg>
+
+          <div class="relative z-10 flex flex-col items-start gap-lg">
+            <h3 id="stage-title" data-design-text-token="h2" class="font-h2 text-h2 text-ink text-balance">What makes biomimetic dentistry different?</h3>
+            <div class="w-10 h-px bg-ink"></div>
+            <p id="stage-body" data-design-text-token="body-lg" class="font-body text-body-lg text-text text-pretty max-w-[560px]">
+              Instead of grinding down healthy tooth structure for oversized crowns, biomimetic care seals and reinforces only the damaged area using layered ceramic and composite that flex like natural enamel.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Patient Reviews Section -->
+  <section id="reviews" class="w-full bg-background py-5xl px-3xl md:px-6xl">
+    <div class="w-full flex flex-col gap-2xl">
+
+      <!-- Header with Minimalist Prev/Next Controls -->
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-lg">
+        <div class="flex flex-col gap-xs">
+          <span data-design-text-token="label" class="font-label text-label uppercase tracking-widest text-text-muted-accessible">Patient stories</span>
+          <h2 data-design-text-token="h3" class="font-h3 text-h3 text-ink">Patient testimonials</h2>
+        </div>
+
+        <div class="flex items-center gap-sm">
+          <button id="prev-review-slide" type="button" aria-label="Previous reviews" class="w-12 h-12 rounded-sm bg-surface hover:bg-surface-hover transition-colors duration-fast flex items-center justify-center text-ink">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-left" class="lucide lucide-arrow-left w-4 h-4"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg>
+          </button>
+          <button id="next-review-slide" type="button" aria-label="Next reviews" class="w-12 h-12 rounded-sm bg-surface hover:bg-surface-hover transition-colors duration-fast flex items-center justify-center text-ink">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-right" class="lucide lucide-arrow-right w-4 h-4"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- 3-Column Cut-Frame Patient Reviews -->
+      <div id="reviews-carousel-track" class="grid grid-cols-1 md:grid-cols-3 gap-2xl items-start">
+
+        <!-- Card 1 -->
+        <article class="review-slide-card flex flex-col gap-lg">
+          <figure class="cut-frame m-0">
+            <img src="images/image_6.png" alt="Smiling patient Hannah Miller after porcelain veneers" style="object-position:center">
+          </figure>
+          <div class="flex flex-col gap-xs">
+            <h3 data-design-text-token="h4" class="font-h4 text-h4 text-ink">Hannah Miller</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary text-pretty">
+              “Every visit felt calm and unhurried. My veneers match my natural teeth so closely that nobody can tell.”
+            </p>
+          </div>
+        </article>
+
+        <!-- Card 2 -->
+        <article class="review-slide-card flex flex-col gap-lg">
+          <figure class="cut-frame m-0">
+            <img src="images/image_7.png" alt="Smiling patient Daniel Brooks after dental implants" style="object-position:center">
+          </figure>
+          <div class="flex flex-col gap-xs">
+            <h3 data-design-text-token="h4" class="font-h4 text-h4 text-ink">Daniel Brooks</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary text-pretty">
+              “Dr. Vance walked me through the 3D scan step by step. The implant procedure was gentler than I ever expected.”
+            </p>
+          </div>
+        </article>
+
+        <!-- Card 3 -->
+        <article class="review-slide-card flex flex-col gap-lg">
+          <figure class="cut-frame m-0">
+            <img src="images/image_8.png" alt="Smiling patient Sofia Alvarez after root canal therapy" style="object-position:center">
+          </figure>
+          <div class="flex flex-col gap-xs">
+            <h3 data-design-text-token="h4" class="font-h4 text-h4 text-ink">Sofia Alvarez</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary text-pretty">
+              “I came in anxious after years of avoiding dentists, and left completely relaxed. Zero pain during or after.”
+            </p>
+          </div>
+        </article>
+
+        <!-- Card 4 (Page 2) -->
+        <article class="review-slide-card hidden flex-col gap-lg">
+          <figure class="cut-frame m-0">
+            <img src="images/image_9.png" alt="Smiling patient Marcus Chen after clear aligners" style="object-position:center">
+          </figure>
+          <div class="flex flex-col gap-xs">
+            <h3 data-design-text-token="h4" class="font-h4 text-h4 text-ink">Marcus Chen</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary text-pretty">
+              “No messy molds—just a quick digital scan and clear check-ins. Eight months in, my bite feels completely aligned.”
+            </p>
+          </div>
+        </article>
+
+        <!-- Card 5 (Page 2) -->
+        <article class="review-slide-card hidden flex-col gap-lg">
+          <figure class="cut-frame m-0">
+            <img src="images/image_10.png" alt="Smiling patient Claire Bennett after enamel whitening" style="object-position:center">
+          </figure>
+          <div class="flex flex-col gap-xs">
+            <h3 data-design-text-token="h4" class="font-h4 text-h4 text-ink">Claire Bennett</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary text-pretty">
+              “Brightened my smile by several shades in one session without any of the zinging sensitivity I used to get.”
+            </p>
+          </div>
+        </article>
+
+        <!-- Card 6 (Page 2) -->
+        <article class="review-slide-card hidden flex-col gap-lg">
+          <figure class="cut-frame m-0">
+            <img src="images/image_11.png" alt="Natural healthy smile" style="object-position:center">
+          </figure>
+          <div class="flex flex-col gap-xs">
+            <h3 data-design-text-token="h4" class="font-h4 text-h4 text-ink">Nadia Patel</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary text-pretty">
+              “More like a quiet wellness studio than a clinic. The warm-water cleaning is the gentlest I’ve ever had.”
+            </p>
+          </div>
+        </article>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Find Us Section -->
+  <section id="find-us" class="overflow-hidden w-full bg-background py-5xl px-3xl md:px-6xl">
+    <div class="w-full flex flex-col gap-3xl">
+
+      <!-- Header -->
+      <div class="flex flex-col gap-xs">
+        <span data-design-text-token="label" class="font-label text-label uppercase tracking-widest text-text-muted-accessible">CLINIC LOCATION</span>
+        <h2 data-design-text-token="h3" class="font-h3 text-h3 text-ink">Find us</h2>
+      </div>
+
+      <!-- 12-Col Architectural Bento Grid -->
+      <div class="w-full grid grid-cols-1 lg:grid-cols-12 gap-lg items-stretch">
+
+        <!-- Left 7-Col Tall Mirrored Cut-Frame Map -->
+        <div class="lg:col-span-7 relative map-cut-frame-mirrored bg-surface min-h-[460px]">
+          <iframe title="Aurelia Dental — Google Map" src="https://maps.google.com/maps?q=2450+Fillmore+Street,+San+Francisco,+CA+94115&amp;t=&amp;z=15&amp;ie=UTF8&amp;iwloc=&amp;output=embed" class="w-full h-full min-h-[460px] border-0 map-tint" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+
+        <!-- Right 5-Col Redesigned Bento Stack -->
+        <div class="lg:col-span-5 flex flex-col justify-between gap-lg">
+
+          <!-- Top Tile: Grouped Opening Hours -->
+          <div class="rounded-md bg-surface p-2xl flex flex-col gap-lg flex-1 justify-center">
+            <div class="flex items-center justify-between gap-md">
+              <span class="font-label text-label uppercase tracking-widest text-text-secondary">OPENING HOURS</span>
+            </div>
+
+            <div class="flex flex-col divide-y divide-border">
+              <div class="py-md flex items-center justify-between gap-md">
+                <span class="font-body text-body text-ink">Saturday – Wednesday</span>
+                <span class="font-body text-body text-text-secondary tabular-nums">9:00 AM – 12:00 AM</span>
+              </div>
+              <div class="py-md flex items-center justify-between gap-md">
+                <span class="font-body text-body text-ink">Thursday</span>
+                <span class="font-body text-body text-text-secondary tabular-nums">9:00 AM – 10:00 PM</span>
+              </div>
+              <div class="pt-md flex items-center justify-between gap-md">
+                <span class="font-body text-body text-text-secondary">Friday</span>
+                <span class="font-caption text-caption text-text-secondary">Closed</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Middle Tile: Studio Address + Directions -->
+          <div class="rounded-md bg-surface p-xl flex items-center justify-between gap-md">
+            <div class="flex flex-col gap-xxs">
+              <span class="font-label text-label uppercase tracking-widest text-text-secondary">ADDRESS</span>
+              <p class="font-body text-body text-ink text-balance">2450 Fillmore Street, Suite 300</p>
+            </div>
+            <a href="https://maps.google.com/?q=2450+Fillmore+Street,+San+Francisco,+CA+94115" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-xs px-lg py-sm rounded-pill bg-background text-ink hover:bg-accent transition-colors duration-fast text-sm font-normal">
+              <span>Directions</span>
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-up-right" class="lucide lucide-arrow-up-right w-3.5 h-3.5"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg>
+            </a>
+          </div>
+
+          <!-- Bottom Tile: Compact Direct Phone -->
+          <div class="rounded-md bg-accent px-xl py-lg flex items-center justify-between gap-md">
+            <div class="flex flex-col gap-xxs">
+              <span class="font-label text-label uppercase tracking-widest text-on-accent/70">DIRECT PHONE</span>
+              <a href="tel:+14155550194" class="font-body text-body text-on-accent tabular-nums hover:opacity-75 transition-opacity duration-fast">
+                (415) 555-0194
+              </a>
+            </div>
+            <a href="tel:+14155550194" class="shrink-0 inline-flex items-center gap-xs px-lg py-sm rounded-pill bg-background text-ink hover:bg-surface transition-colors duration-fast text-sm font-normal">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="phone" class="lucide lucide-phone w-3.5 h-3.5"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"></path></svg>
+              <span>Call studio</span>
+            </a>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Site Footer -->
+  <footer class="relative w-full bg-accent pt-5xl pb-3xl px-3xl md:px-6xl overflow-hidden">
+    <!-- Subtle White Mist Halos & SVG Silk-Contour Ripples -->
+    <svg class="pointer-events-none absolute inset-0 w-full h-full" viewBox="0 0 1280 460" fill="none" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <filter id="footerMist" x="-25%" y="-25%" width="150%" height="150%">
+          <feGaussianBlur stdDeviation="44"></feGaussianBlur>
+        </filter>
+      </defs>
+      <!-- Soft Mist Halos -->
+      <ellipse cx="180" cy="360" rx="220" ry="140" fill="#FFFFFF" fill-opacity="0.48" filter="url(#footerMist)"></ellipse>
+      <circle cx="960" cy="120" r="170" fill="#FFFFFF" fill-opacity="0.52" filter="url(#footerMist)"></circle>
+      <ellipse cx="640" cy="240" rx="240" ry="120" fill="#FFFFFF" fill-opacity="0.32" filter="url(#footerMist)"></ellipse>
+
+      <!-- Delicate Silk-Contour Lines -->
+      <path d="M-80 90 C 260 30, 540 170, 900 100 C 1100 60, 1240 110, 1360 75" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="1.2"></path>
+      <path d="M-80 124 C 240 68, 560 202, 920 132 C 1115 94, 1250 138, 1360 108" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="1"></path>
+      <path d="M-60 390 C 300 450, 580 320, 940 385 C 1120 415, 1240 360, 1360 395" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="1.2" stroke-dasharray="6 6"></path>
+      <path d="M-40 340 C 280 285, 620 410, 980 330 C 1140 295, 1260 335, 1360 310" stroke="#FFFFFF" stroke-opacity="0.26" stroke-width="1"></path>
+      <circle cx="1140" cy="110" r="140" stroke="#FFFFFF" stroke-opacity="0.32" stroke-width="1"></circle>
+      <circle cx="1140" cy="110" r="205" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="1"></circle>
+      <circle cx="120" cy="390" r="165" stroke="#FFFFFF" stroke-opacity="0.24" stroke-width="1"></circle>
+    </svg>
+
+    <div class="relative z-10 w-full flex flex-col gap-4xl">
+
+      <!-- Main 12-Col Editorial Split -->
+      <div class="w-full grid grid-cols-1 lg:grid-cols-12 gap-3xl items-start">
+
+        <!-- Left 6-Col Studio Identity -->
+        <div class="lg:col-span-6 flex flex-col gap-lg">
+          <div class="inline-flex items-center gap-sm">
+            <span class="w-8 h-8 rounded-pill bg-background text-ink inline-flex items-center justify-center">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="smile" class="lucide lucide-smile w-4 h-4"><circle cx="12" cy="12" r="10"></circle><path d="M8 14s1.5 2 4 2 4-2 4-2"></path><line x1="9" x2="9.01" y1="9" y2="9"></line><line x1="15" x2="15.01" y1="9" y2="9"></line></svg>
+            </span>
+            <span data-design-text-token="label" class="font-label text-label uppercase tracking-widest text-on-accent">AURELIA DENTAL</span>
+          </div>
+          <p data-design-text-token="h2" class="font-h2 text-h2 text-on-accent max-w-sm leading-relaxed">
+            Biomimetic restorative &amp; aesthetic dentistry in Pacific Heights.
+          </p>
+          
+        </div>
+
+        <!-- Right 6-Col 2-Column Directory -->
+        <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-xl">
+          <div class="flex flex-col gap-sm">
+            <span class="font-label text-label uppercase tracking-widest text-on-accent/75">QUICK ACCESS</span>
+            <ul class="flex flex-col gap-xs font-body text-body text-on-accent">
+              <li><a href="#spaces" class="hover:opacity-65 transition-opacity duration-fast">Clinic spaces</a></li>
+              <li><a href="#treatments" class="hover:opacity-65 transition-opacity duration-fast">Services</a></li>
+              <li><a href="#team" class="hover:opacity-65 transition-opacity duration-fast">Dr. Elena Vance</a></li>
+              <li><a href="#faq" class="hover:opacity-65 transition-opacity duration-fast">FAQ</a></li>
+            </ul>
+          </div>
+
+          <div class="flex flex-col gap-sm">
+            <span class="font-label text-label uppercase tracking-widest text-on-accent/75">CONTACT</span>
+            <a href="mailto:concierge@aureliadental.com" class="font-body text-body text-on-accent hover:opacity-65 transition-opacity duration-fast">concierge@aureliadental.com</a>
+            <a href="#team" class="inline-flex items-center gap-xs font-body text-body text-on-accent hover:opacity-65 transition-opacity duration-fast">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="instagram" class="lucide lucide-instagram w-4 h-4 text-on-accent"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg>
+              <span>@drelenavance</span>
+            </a>
+            <a href="tel:+14155550194" class="font-body text-body text-on-accent tabular-nums hover:opacity-65 transition-opacity duration-fast">(415) 555-0194</a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Bottom Quiet Colophon + Back to Top -->
+      <div class="w-full pt-xl border-t border-on-accent/15 flex items-center justify-between gap-md">
+        <span class="font-caption text-caption text-on-accent/80">© 2026 Aurelia Dental. All rights reserved.</span>
+        <a href="#" class="inline-flex items-center gap-xs px-lg py-xs rounded-pill bg-background text-ink hover:bg-surface transition-colors duration-fast font-caption text-caption">
+          <span>Back to top</span>
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-up" class="lucide lucide-arrow-up w-3.5 h-3.5"><path d="m5 12 7-7 7 7"></path><path d="M12 19V5"></path></svg>
+        </a>
+      </div>
+
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const SERVICES = {
+        'filling': {
+          title: 'Tooth filling',
+          desc: 'Tooth-colored composite restorations sculpted to match your natural enamel shade and bite contour. After gentle decay removal under local anesthesia, we bond the resin in thin layers for a seamless, durable seal that blends invisibly with your smile.',
+          duration: '30 – 45 min (1 visit)',
+          price: '$180 – $360'
+        },
+        'implants': {
+          title: 'Dental implants',
+          desc: '3D-guided titanium and ceramic root replacements engineered for natural bite strength and long-term jawbone preservation. Using CBCT digital planning, the implant integrates smoothly before being topped with a custom-shaded porcelain crown.',
+          duration: '60 – 90 min · 3–4 mo healing',
+          price: '$2,200 – $3,800'
+        },
+        'root-canal': {
+          title: 'Root canal therapy',
+          desc: 'Calm, microscope-assisted endodontic care that clears deep infection, relieves sensitivity, and preserves your natural tooth. Warm local anesthesia and rotary precision allow most cases to be completed comfortably in a single quiet appointment.',
+          duration: '45 – 75 min (1–2 visits)',
+          price: '$650 – $1,250'
+        },
+        'orthodontics': {
+          title: 'Orthodontics',
+          desc: 'Discreet clear aligners and low-profile ceramic braces mapped from 3D optical intraoral scans—no messy putty molds. Gradual, predictable tooth movement aligns both bite function and smile symmetry with minimal in-clinic check-ins.',
+          duration: '6 – 16 months',
+          price: '$2,800 – $5,400'
+        },
+        'extraction': {
+          title: 'Tooth extraction',
+          desc: 'Atraumatic simple and wisdom tooth removals performed with gentle local numbing and optional mild sedation. We use delicate micro-instruments to protect surrounding gum tissue and bone, ensuring faster healing and minimal post-visit swelling.',
+          duration: '30 – 60 min (1 visit)',
+          price: '$220 – $650'
+        },
+        'veneers': {
+          title: 'Porcelain veneers',
+          desc: 'Ultra-thin, hand-layered ceramic shells crafted to refine tooth shape, close small gaps, and brighten deep discoloration. You preview a digital mockup of your new smile before any minimal enamel preparation begins.',
+          duration: '2 visits (over 10–14 days)',
+          price: '$950 – $1,500 / tooth'
+        }
+      };
+
+      const cards = document.querySelectorAll('#treatments .service-card');
+      const railEl = document.getElementById('left-detail-rail');
+      const rowPositions = ['18%', '46%', '74%'];
+
+      cards.forEach((card, idx) => {
+        card.addEventListener('click', () => {
+          const key = card.dataset.service;
+          const data = SERVICES[key];
+          if (!data) return;
+
+          if (railEl) {
+            railEl.style.setProperty('--rail-pos', rowPositions[Math.floor(idx / 2)] || '18%');
+          }
+
+          cards.forEach((c) => {
+            c.classList.remove('border-accent-pressed');
+            c.classList.add('border-transparent');
+            const iconBox = c.querySelector('.icon-box');
+            iconBox.classList.remove('bg-accent', 'text-on-accent');
+            iconBox.classList.add('bg-background', 'text-text-secondary');
+          });
+
+          card.classList.remove('border-transparent');
+          card.classList.add('border-accent-pressed');
+          const activeIcon = card.querySelector('.icon-box');
+          activeIcon.classList.remove('bg-background', 'text-text-secondary');
+          activeIcon.classList.add('bg-accent', 'text-on-accent');
+
+          document.getElementById('detail-title').textContent = data.title;
+          document.getElementById('detail-desc').textContent = data.desc;
+          document.getElementById('detail-duration').textContent = data.duration;
+          document.getElementById('detail-price').textContent = data.price;
+        });
+      });
+
+      // Patient Reviews Carousel: moves one card per click
+      const reviewCards = Array.from(document.querySelectorAll('#reviews .review-slide-card'));
+      const track = document.getElementById('reviews-carousel-track');
+      const total = reviewCards.length;
+      let start = 0, sliding = false;
+      const phone = matchMedia('(max-width: 767px)');
+      const visibleFrom = (i) => Array.from({ length: phone.matches ? 2 : 3 }, (_, k) => reviewCards[(i + k) % total]);
+      const toggle = (card, show) => {
+        card.classList.toggle('hidden', !show);
+        card.classList.toggle('flex', show);
+      };
+      function slide(dir) {
+        if (sliding) return;
+        const animate = window.gsap && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const before = visibleFrom(start);
+        start = (start + dir + total) % total;
+        const after = visibleFrom(start);
+        const out = dir > 0 ? before[0] : before[before.length - 1];
+        const incoming = dir > 0 ? after[after.length - 1] : after[0];
+        const stay = after.filter((c) => c !== incoming);
+        let box, step;
+        if (animate) {
+          gsap.killTweensOf(reviewCards);
+          gsap.set(reviewCards, { clearProps: 'transform,opacity,visibility' });
+          track.style.position = 'relative';
+          track.style.overflow = 'hidden';
+          track.style.minHeight = track.offsetHeight + 'px';
+          step = before.length > 1 ? before[1].offsetLeft - before[0].offsetLeft : out.offsetWidth + 40;
+          box = { left: out.offsetLeft, top: out.offsetTop, width: out.offsetWidth };
+        }
+        reviewCards.forEach((card) => {
+          toggle(card, after.includes(card));
+          card.style.order = after.indexOf(card);
+        });
+        if (!animate) return;
+        sliding = true;
+        toggle(out, true);
+        Object.assign(out.style, { position: 'absolute', left: box.left + 'px', top: box.top + 'px', width: box.width + 'px' });
+        const tl = gsap.timeline({
+          defaults: { duration: 0.8, ease: 'power3.inOut' },
+          onComplete: () => {
+            toggle(out, false);
+            gsap.set(reviewCards, { clearProps: 'transform,opacity,visibility,position,left,top,width' });
+            track.style.minHeight = '';
+            sliding = false;
+            if (window.ScrollTrigger) ScrollTrigger.refresh();
+          }
+        });
+        tl.to(out, { x: -step * dir, autoAlpha: 0 }, 0)
+          .fromTo(incoming, { x: step * dir, autoAlpha: 0 }, { x: 0, autoAlpha: 1 }, 0);
+        if (stay.length) tl.fromTo(stay, { x: step * dir }, { x: 0 }, 0);
+      }
+      document.getElementById('prev-review-slide').addEventListener('click', () => slide(-1));
+      document.getElementById('next-review-slide').addEventListener('click', () => slide(1));
+      const layout = () => {
+        const shown = visibleFrom(start);
+        reviewCards.forEach((c) => { toggle(c, shown.includes(c)); c.style.order = shown.indexOf(c); });
+      };
+      layout();
+      phone.addEventListener('change', layout);
+      let swipeX = null;
+      track.addEventListener('pointerdown', (e) => { swipeX = e.pointerType === 'touch' ? e.clientX : null; });
+      track.addEventListener('pointerup', (e) => {
+        if (swipeX !== null && Math.abs(e.clientX - swipeX) > 45) slide(e.clientX < swipeX ? 1 : -1);
+        swipeX = null;
+      });
+
+      /* Phone: tap menu, hero scroll hint, keep FAQ answer in view */
+      const nav = document.querySelector('header nav');
+      const menuBtn = nav.querySelector('button');
+      menuBtn.setAttribute('aria-expanded', 'false');
+      const setMenu = (open) => { nav.classList.toggle('open', open); menuBtn.setAttribute('aria-expanded', String(open)); };
+      menuBtn.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+      document.addEventListener('click', (e) => { if (!menuBtn.contains(e.target)) setMenu(false); });
+      /* Phone hero: windows span the full height and are drawn around the copy */
+      const heroEl = document.querySelector('body > section');
+      const copyEl = heroEl.querySelector('div.z-20 > div:nth-child(2)');
+      const shapes = document.querySelectorAll('#windows-m path');
+      const roundedPath = (pts, W, H, r) => {
+        const f = (x, y) => (x / W).toFixed(4) + ' ' + (y / H).toFixed(4);
+        return pts.map((v, i) => {
+          const toward = (n) => {
+            const len = Math.hypot(n[0] - v[0], n[1] - v[1]) || 1;
+            const t = Math.min(v[2] ?? r, len / 2) / len;
+            return f(v[0] + (n[0] - v[0]) * t, v[1] + (n[1] - v[1]) * t);
+          };
+          const prev = pts[(i + pts.length - 1) % pts.length], next = pts[(i + 1) % pts.length];
+          return (i ? 'L' : 'M') + toward(prev) + 'Q' + f(v[0], v[1]) + ' ' + toward(next);
+        }).join('') + 'Z';
+      };
+      const fitHero = () => {
+        if (!phone.matches) { copyEl.style.marginTop = ''; return; }
+        const wrap = copyEl.querySelector('.pt-xs');
+        wrap.style.marginTop = '';
+        const W = heroEl.clientWidth, H = heroEl.clientHeight, h = copyEl.offsetHeight - 29;
+        if (!W || !H || !h) return;
+        const HEAD = 72;
+        // push the copy lower (less on short phones)
+        const top = HEAD + Math.min(56, Math.max(12, (H - HEAD - h) * .12));
+        copyEl.style.marginTop = top + 'px';
+        const boxTop = .3 * H, bh = .7 * H;    // photo: bottom 70% of the hero
+        // shared top line for the bottom and right shapes
+        const y = Math.max(top + h + 16 - boxTop, 0);
+        const windows = [
+          [[0, y + .3 * bh], [.52 * W, y], [.68 * W, y], [W, y + .3 * bh, 0], [W, bh, 0], [0, bh, 0]],
+          [[.73 * W, y], [W, y, 0], [W, y + .25 * bh, 0]]
+        ];
+        const btn = copyEl.querySelector('button');
+        const right = btn.offsetLeft + btn.offsetWidth;
+        const room = .3 * bh * Math.max(1 - right / (.52 * W), 0);
+        // title a little higher; button top sits on the shapes' top line
+        const titleTop = Math.max(HEAD + 8, top + Math.max(-10, Math.min(40, room - 17)) - 16);
+        copyEl.style.marginTop = titleTop + 'px';
+        wrap.style.marginTop = Math.max(0, boxTop + y - titleTop - (wrap.offsetTop - copyEl.offsetTop)) + 'px';
+        // on small phones start the flat edge a bit further right so it clears the button
+        const flat = Math.min(.66 * W, Math.max(.52 * W, right / (1 - Math.min(.5, 46 / (.3 * bh)))));
+        windows[0][1] = [flat, y];
+        const end = Math.max(.68 * W, flat + .08 * W);
+        windows[0][2] = [end, y];
+        windows[1][0] = [end + .05 * W, y];
+        windows.forEach((pts, i) => shapes[i].setAttribute('d', roundedPath(pts, W, bh, 22)));
+      };
+      const watcher = new ResizeObserver(fitHero);
+      watcher.observe(heroEl);
+      watcher.observe(copyEl);
+      phone.addEventListener('change', fitHero);
+      fitHero();
+      const hint = document.querySelector('body > section > svg');
+      const fitHint = () => hint.setAttribute('viewBox', phone.matches ? '998 473 32 94' : '0 0 1062 600');
+      fitHint();
+      phone.addEventListener('change', fitHint);
+      document.querySelectorAll('.stage-q-btn').forEach((b) => b.addEventListener('click', () => {
+        if (phone.matches) document.getElementById('stage-questions').nextElementSibling.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }));
+
+      // Patient FAQ Interactive Stage
+      const FAQ_DATA = [
+        {
+          title: 'What makes biomimetic dentistry different?',
+          body: 'Instead of grinding down healthy tooth structure for oversized crowns, biomimetic care seals and reinforces only the damaged area using layered ceramic and composite that flex like natural enamel.'
+        },
+        {
+          title: 'How white will my teeth look after whitening?',
+          body: 'Our desensitizing oxygen-gel protocol lifts deep coffee, tea, and age stains by 4 to 7 natural shades in one visit—leaving teeth luminous and believable rather than chalky or artificial.'
+        },
+        {
+          title: 'Is clear aligner therapy right for adults?',
+          body: 'Yes. Over 70% of our orthodontic patients are adults refining crowding, spacing, or bite wear. Digital 3D scans let us map subtle, predictable movement in 6 to 14 months with check-ins every 8 weeks.'
+        },
+        {
+          title: 'What if I haven’t seen a dentist in years?',
+          body: 'You will never hear a lecture here. We start with a calm conversation in our lounge, take gentle digital scans, and build a comfortable step-by-step plan that moves at your pace.'
+        },
+        {
+          title: 'Do you replace old silver amalgam fillings?',
+          body: 'Yes. We use high-volume isolation and microscope magnification to safely remove aging metal fillings that cause micro-cracks, replacing them with seamless, BPA-free porcelain or composite.'
+        }
+      ];
+      const faqBtns = document.querySelectorAll('#stage-questions .stage-q-btn');
+      const faqTitleEl = document.getElementById('stage-title');
+      const faqBodyEl = document.getElementById('stage-body');
+      faqBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const item = FAQ_DATA[Number(btn.dataset.faq)];
+          if (!item) return;
+          faqBtns.forEach((b) => {
+            b.setAttribute('aria-selected', 'false');
+            b.classList.remove('border-accent-pressed');
+            b.classList.add('border-transparent');
+          });
+          btn.setAttribute('aria-selected', 'true');
+          btn.classList.remove('border-transparent');
+          btn.classList.add('border-accent-pressed');
+          if (faqTitleEl) faqTitleEl.textContent = item.title;
+          if (faqBodyEl) faqBodyEl.textContent = item.body;
+        });
+      });
+    })();
+  </script>
+
+
+
+<iframe data-snapdom-internal aria-hidden="true" style="position: absolute; left: -9999px; top: 0px; width: 0px; height: 0px; border: 0px; visibility: hidden; pointer-events: none;"></iframe><iframe data-snapdom-internal aria-hidden="true" style="position: absolute; left: -9999px; top: 0px; width: 0px; height: 0px; border: 0px; visibility: hidden; pointer-events: none;"></iframe>
+<style>html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
+<script>
+(function () {
+  if (!window.gsap || !window.ScrollTrigger || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  gsap.registerPlugin(ScrollTrigger);
+  const $ = (s, c = document) => c.querySelector(s);
+  const $$ = (s, c = document) => Array.from(c.querySelectorAll(s));
+  const ease = 'power3.out', clear = 'transform,opacity,visibility';
+
+  if (window.Lenis) {
+    const lenis = new Lenis({ lerp: 0.09 });
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add(t => lenis.raf(t * 1000));
+    gsap.ticker.lagSmoothing(0);
+    $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+      e.preventDefault();
+      const h = a.getAttribute('href'), target = h === '#' ? 0 : $(h);
+      if (target !== null) lenis.scrollTo(target);
+    }));
+  }
+
+  /* Hero */
+  const hero = $('body > section');
+  const copy = $('div.relative.z-20 > div:nth-child(2)', hero);
+  gsap.timeline({ defaults: { ease } })
+    .from($('header > div', hero), { y: -20, autoAlpha: 0, duration: 0.9, clearProps: clear }, 0.3)
+    .from(copy.children, { y: 36, autoAlpha: 0, duration: 1, stagger: 0.12, clearProps: clear }, 0.45)
+    .from($$(':scope > svg circle, :scope > svg rect', hero), { autoAlpha: 0, duration: 0.5, stagger: 0.07 }, 1.2);
+  const isPhone = matchMedia('(max-width: 767px)').matches;
+  (isPhone ? [[0, 0.35], [0.3, 0]] : [[0, -0.5], [0, 1.1], [0.35, 0]]).forEach(([x, y], i) => {
+    const shape = $$(isPhone ? '#windows-m path' : '#windows-img path')[i], pos = { x, y };
+    const draw = () => shape.setAttribute('transform', `translate(${pos.x} ${pos.y})`);
+    draw();
+    gsap.to(pos, { x: 0, y: 0, duration: 1.6, delay: 0.25 + i * 0.18, ease: 'power4.out', onUpdate: draw });
+  });
+  const out = () => ({ trigger: hero, start: 'top top', end: 'bottom top', scrub: true });
+  if (!isPhone) gsap.to($(':scope > img', hero), { yPercent: 8, ease: 'none', scrollTrigger: out() });
+  if (!isPhone) gsap.to(copy, { y: -60, opacity: 0.25, ease: 'none', scrollTrigger: out() });
+
+  const reveal = (els, trigger, vars = {}) => gsap.from(els, {
+    y: 40, autoAlpha: 0, duration: 1, ease, stagger: 0.1, clearProps: clear,
+    scrollTrigger: { trigger, start: 'top 82%', once: true }, ...vars
+  });
+  /* Suspended feel: elements drift gently against the scroll */
+  const drift = (el, d) => !isPhone && gsap.fromTo(el, { y: d }, { y: -d, ease: 'none',
+    scrollTrigger: { trigger: el.parentElement, start: 'top bottom', end: 'bottom top', scrub: 1 } });
+  const lift = els => els.forEach(el => {
+    el.addEventListener('mouseenter', () => gsap.to(el, { y: -4, duration: 0.35, ease, overwrite: 'auto' }));
+    el.addEventListener('mouseleave', () => gsap.to(el, { y: 0, duration: 0.45, ease, overwrite: 'auto' }));
+  });
+  const swap = els => gsap.fromTo(els, { y: 14, autoAlpha: 0 },
+    { y: 0, autoAlpha: 1, duration: 0.55, stagger: 0.06, ease, overwrite: true });
+
+  /* Clinic spaces */
+  $$('#spaces figure').forEach(fig => {
+    const row = fig.parentElement, text = fig.nextElementSibling;
+    reveal(fig, row, { y: 0, x: row.classList.contains('md:flex-row-reverse') ? 80 : -80, duration: 1.3 });
+    reveal(text.children, row, { delay: 0.25 });
+    drift(text, 28);
+    gsap.fromTo($('img', fig), { yPercent: -6, scale: 1.14 }, { yPercent: 6, scale: 1.14, ease: 'none',
+      scrollTrigger: { trigger: fig, start: 'top bottom', end: 'bottom top', scrub: true } });
+  });
+
+  /* Treatments */
+  reveal($('#treatments > div').children, '#treatments');
+  reveal($$('#left-detail-rail > *'), '#left-detail-rail');
+  reveal($$('.service-card'), '#service-grid', { y: 28, stagger: 0.08 });
+  lift($$('.service-card'));
+  $$('.service-card').forEach(card => card.addEventListener('click', () => {
+    swap(['#detail-title', '#detail-desc', '#detail-duration', '#detail-price']);
+    gsap.fromTo($('.icon-box', card), { scale: 0.8 }, { scale: 1, duration: 0.6, ease: 'back.out(2.5)' });
+  }));
+
+  /* FAQ */
+  reveal($('#faq > div > div').children, '#faq');
+  reveal($$('.stage-q-btn'), '#stage-questions', { y: 0, x: -40, stagger: 0.08 });
+  const stage = $('#stage-questions').nextElementSibling;
+  reveal(stage, '#stage-questions', { y: 50, scale: 0.96, duration: 1.2 });
+  lift($$('.stage-q-btn'));
+  $$('.stage-q-btn').forEach(b => b.addEventListener('click', () => {
+    swap(['#stage-title', '#stage-body']);
+    gsap.fromTo($('#stage-title').nextElementSibling, { scaleX: 0, transformOrigin: 'left' }, { scaleX: 1, duration: 0.6, ease });
+  }));
+
+  /* Reviews */
+  reveal($('#reviews > div > div').children, '#reviews');
+  reveal($$('.review-slide-card:not(.hidden)'), '#reviews-carousel-track', { stagger: 0.15 });
+  /* Find us */
+  const [map, stack] = $('#find-us > div > div:nth-child(2)').children;
+  reveal($('#find-us > div > div').children, '#find-us');
+  reveal(map, map.parentElement, { y: 60, scale: 0.96, duration: 1.3 });
+  reveal(stack.children, map.parentElement, { y: 0, x: 60, stagger: 0.14, delay: 0.15 });
+  lift(Array.from(stack.children));
+
+  /* Footer */
+  reveal($$('footer .lg\\:col-span-6 > *'), 'footer', { scrollTrigger: { trigger: 'footer', start: 'top 90%', once: true } });
+  $$('footer ellipse, footer circle[filter], #faq svg circle[fill]').forEach((el, i) =>
+    gsap.to(el, { x: i % 2 ? -30 : 30, y: i % 2 ? 18 : -18, duration: 7 + i, ease: 'sine.inOut', yoyo: true, repeat: -1 }));
+
+  /* Flowing dashed contours (whole dash periods, so the loop never jumps) */
+  $$('#team, #faq, footer').forEach(sec => $$('svg path[stroke-dasharray]', sec).forEach(p => {
+    const period = p.getAttribute('stroke-dasharray').split(' ').reduce((a, b) => a + +b, 0);
+    gsap.to(p, { strokeDashoffset: -period * Math.round(140 / period), duration: 14, ease: 'none', repeat: -1,
+      scrollTrigger: { trigger: sec, toggleActions: 'play pause resume pause' } });
+  }));
+
+  /* Magnetic CTA */
+  const cta = $('[data-component-id="button-primary"]');
+  // magnetic effect only with a real mouse, not on phones
+  if (matchMedia('(hover: hover) and (min-width: 768px)').matches) {
+    cta.addEventListener('mousemove', e => {
+      const r = cta.getBoundingClientRect();
+      gsap.to(cta, { x: (e.clientX - r.left - r.width / 2) * 0.2, y: (e.clientY - r.top - r.height / 2) * 0.3, duration: 0.3 });
+    });
+    cta.addEventListener('mousedown', () => gsap.to(cta, { scale: 0.97, duration: 0.15 }));
+    cta.addEventListener('mouseup', () => gsap.to(cta, { scale: 1, duration: 0.3 }));
+    cta.addEventListener('mouseleave', () => gsap.to(cta, { x: 0, y: 0, scale: 1, duration: 0.7, ease: 'elastic.out(1, 0.4)' }));
+  }
+  // Contact us goes to the address / contact section
+  cta.addEventListener('click', () => $('.m-menu a[href="#find-us"]').click());
+
+  addEventListener('load', () => ScrollTrigger.refresh());
+})();
+</script>
+</body></html>
