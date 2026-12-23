@@ -2,109 +2,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Aurelia Dental — Hero</title>
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
-globalThis.tailwind = globalThis.tailwind || {};
-globalThis.tailwind.config = {
-  darkMode: 'class',
-  theme: {
-    extend: {
-      colors: {
-        'background': '#FFFFFF',
-        'on-background': '#141414',
-        'surface': '#F2F2F2',
-        'on-surface': '#141414',
-        'canvas': '#ECECEC',
-        'on-canvas': '#141414',
-        'ink': '#141414',
-        'text': '#2E2E2E',
-        'text-secondary': '#6E6E6E',
-        'text-muted': '#AFAFAF',
-        'text-muted-accessible': '#767676',
-        'border': '#EEEEEE',
-        'leader': '#E2E2E2',
-        'accent': '#D8EAEA',
-        'on-accent': '#141414',
-        'accent-hover': '#CBE2E2',
-        'accent-pressed': '#BED9D9',
-        'surface-hover': '#ECECEC',
-        'dot-active': '#707070',
-        'on-image': '#FFFFFF',
-        'error': '#A33A2B',
-        'on-error': '#FFFFFF',
-      },
-      borderRadius: {
-        'xs': '8px',
-        'sm': '18px',
-        'md': '32px',
-        'lg': '52px',
-        'xl': '64px',
-        'pill': '999px',
-      },
-      spacing: {
-        'xs': '4px',
-        'sm': '8px',
-        'md': '12px',
-        'base': '16px',
-        'lg': '24px',
-        'xl': '32px',
-        '2xl': '40px',
-        '3xl': '48px',
-        '4xl': '64px',
-        '5xl': '88px',
-        '6xl': '100px',
-        'grid-gap': '17px',
-      },
-      fontFamily: {
-        'display': ['"Poppins"', 'sans-serif'],
-        'h1': ['"Poppins"', 'sans-serif'],
-        'h2': ['"Poppins"', 'sans-serif'],
-        'h3': ['"Poppins"', 'sans-serif'],
-        'h4': ['"Poppins"', 'sans-serif'],
-        'card': ['"Poppins"', 'sans-serif'],
-        'body': ['"Poppins"', 'sans-serif'],
-        'caption': ['"Poppins"', 'sans-serif'],
-        'label': ['"Poppins"', 'sans-serif'],
-      },
-      fontSize: {
-        'display': ['88px', { lineHeight: '1.02', letterSpacing: '-0.01em', fontWeight: '300' }],
-        'display-mobile': ['32px', { lineHeight: '1.08', letterSpacing: '-0.01em', fontWeight: '300' }],
-        'h1': ['52px', { lineHeight: '1.15', letterSpacing: '-0.005em', fontWeight: '300' }],
-        'h1-mobile': ['30px', { lineHeight: '1.18', letterSpacing: '-0.005em', fontWeight: '300' }],
-        'h2': ['36px', { lineHeight: '1.25', letterSpacing: '0em', fontWeight: '300' }],
-        'h2-mobile': ['26px', { lineHeight: '1.25', letterSpacing: '0em', fontWeight: '300' }],
-        'h3': ['32px', { lineHeight: '1.28', letterSpacing: '0em', fontWeight: '300' }],
-        'h4': ['24px', { lineHeight: '1.35', letterSpacing: '0em', fontWeight: '300' }],
-        'card-price': ['28px', { lineHeight: '1.2', letterSpacing: '0em', fontWeight: '300' }],
-        'body-lg': ['18px', { lineHeight: '1.55', letterSpacing: '0em', fontWeight: '400' }],
-        'body': ['16px', { lineHeight: '1.5', letterSpacing: '-0.01em', fontWeight: '400' }],
-        'body-sm': ['14px', { lineHeight: '1.6', letterSpacing: '-0.01em', fontWeight: '400' }],
-        'caption': ['14px', { lineHeight: '1.4', letterSpacing: '0em', fontWeight: '400' }],
-        'label': ['13px', { lineHeight: '1.4', letterSpacing: '0em', fontWeight: '400' }],
-      },
-      transitionDuration: {
-        'fast': '180ms',
-        'normal': '320ms',
-        'slow': '600ms',
-      },
-      transitionDelay: {
-        'fast': '0ms',
-        'normal': '0ms',
-        'slow': '0ms',
-      },
-      transitionTimingFunction: {
-        'fast': 'cubic-bezier(0.2, 0, 0, 1)',
-        'normal': 'cubic-bezier(0.2, 0, 0, 1)',
-        'slow': 'cubic-bezier(0.4, 0, 0.2, 1)',
-      },
-    },
-  },
-};
-if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
-</script>
+  <script>
+    if (!matchMedia('(max-width:767px), (pointer:coarse) and (max-height:500px), (prefers-reduced-motion:reduce)').matches) {
+      document.documentElement.classList.add('motion-wait');
+      setTimeout(() => document.documentElement.classList.remove('motion-wait'), 2500); // never stay hidden on a slow network
+    }
+  </script>
+  <style>
+    .motion-wait header>div,.motion-wait body>section:first-of-type>div.z-20>div:nth-child(2){opacity:0}
+  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400&amp;display=swap" rel="stylesheet">
-  <script src="https://unpkg.com/lucide@latest"></script>
-  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
   <style>
     .cut-frame{position:relative;width:100%;aspect-ratio:739/340;clip-path:url(#cutFrame);-webkit-clip-path:url(#cutFrame);overflow:hidden}
     .cut-frame-mirrored{position:relative;width:100%;aspect-ratio:739/340;clip-path:url(#cutFrameMirrored);-webkit-clip-path:url(#cutFrameMirrored);overflow:hidden}
@@ -264,6 +173,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 }
 @media (prefers-reduced-motion:reduce){header nav>div.m-menu a{transition:none!important}}
 </style>
+<style>/* Tailwind (compiled) */
+*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0}.inset-x-0{left:0;right:0}.top-0{top:0}.z-10{z-index:10}.z-20{z-index:20}.z-30{z-index:30}.col-span-6{grid-column:span 6/span 6}.col-span-7{grid-column:span 7/span 7}.m-0{margin:0}.mb-3xl{margin-bottom:48px}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-1{height:.25rem}.h-10{height:2.5rem}.h-12{height:3rem}.h-14{height:3.5rem}.h-24{height:6rem}.h-3\.5{height:.875rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-6{height:1.5rem}.h-8{height:2rem}.h-9{height:2.25rem}.h-full{height:100%}.h-px{height:1px}.h-screen{height:100vh}.min-h-\[460px\]{min-height:460px}.w-10{width:2.5rem}.w-12{width:3rem}.w-3\.5{width:.875rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-6{width:1.5rem}.w-7{width:1.75rem}.w-8{width:2rem}.w-9{width:2.25rem}.w-full{width:100%}.max-w-0{max-width:0}.max-w-\[300px\]{max-width:300px}.max-w-\[380px\]{max-width:380px}.max-w-\[420px\]{max-width:420px}.max-w-\[520px\]{max-width:520px}.max-w-\[560px\]{max-width:560px}.max-w-sm{max-width:24rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.items-stretch{align-items:stretch}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-2xl{gap:40px}.gap-3xl{gap:48px}.gap-4xl{gap:64px}.gap-6xl{gap:100px}.gap-base{gap:16px}.gap-lg{gap:24px}.gap-md{gap:12px}.gap-sm{gap:8px}.gap-xl{gap:32px}.gap-xs{gap:4px}.divide-y>:not([hidden])~:not([hidden]){--tw-divide-y-reverse:0;border-top-width:calc(1px*(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(1px*var(--tw-divide-y-reverse))}.divide-border>:not([hidden])~:not([hidden]){--tw-divide-opacity:1;border-color:rgb(238 238 238/var(--tw-divide-opacity,1))}.overflow-hidden{overflow:hidden}.whitespace-nowrap{white-space:nowrap}.text-balance{text-wrap:balance}.text-pretty{text-wrap:pretty}.rounded-md{border-radius:32px}.rounded-pill{border-radius:999px}.rounded-sm{border-radius:18px}.rounded-xs{border-radius:8px}.border{border-width:1px}.border-0{border-width:0}.border-t{border-top-width:1px}.border-accent-pressed{--tw-border-opacity:1;border-color:rgb(190 217 217/var(--tw-border-opacity,1))}.border-border{--tw-border-opacity:1;border-color:rgb(238 238 238/var(--tw-border-opacity,1))}.border-on-accent\/15{border-color:hsla(0,0%,8%,.15)}.border-transparent{border-color:transparent}.bg-accent{--tw-bg-opacity:1;background-color:rgb(216 234 234/var(--tw-bg-opacity,1))}.bg-background{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.bg-background\/10{background-color:hsla(0,0%,100%,.1)}.bg-ink{--tw-bg-opacity:1;background-color:rgb(20 20 20/var(--tw-bg-opacity,1))}.bg-surface{--tw-bg-opacity:1;background-color:rgb(242 242 242/var(--tw-bg-opacity,1))}.bg-transparent{background-color:transparent}.object-cover{-o-object-fit:cover;object-fit:cover}.object-center{-o-object-position:center;object-position:center}.p-2xl{padding:40px}.p-lg{padding:24px}.p-xl{padding:32px}.p-xs{padding:4px}.px-3xl{padding-left:48px;padding-right:48px}.px-lg{padding-left:24px;padding-right:24px}.px-xl{padding-left:32px;padding-right:32px}.py-2xl{padding-top:40px;padding-bottom:40px}.py-5xl{padding-top:88px;padding-bottom:88px}.py-lg{padding-top:24px;padding-bottom:24px}.py-md{padding-top:12px;padding-bottom:12px}.py-sm{padding-top:8px;padding-bottom:8px}.py-xs{padding-top:4px;padding-bottom:4px}.pb-3xl{padding-bottom:48px}.pt-5xl{padding-top:88px}.pt-md{padding-top:12px}.pt-sm{padding-top:8px}.pt-xl{padding-top:32px}.pt-xs{padding-top:4px}.text-left{text-align:left}.text-center{text-align:center}.font-body,.font-caption,.font-h1,.font-h2,.font-h3,.font-h4,.font-label{font-family:Poppins,sans-serif}.text-body{font-size:16px;line-height:1.5;letter-spacing:-.01em;font-weight:400}.text-body-lg{font-size:18px;line-height:1.55;letter-spacing:0;font-weight:400}.text-body-sm{line-height:1.6;letter-spacing:-.01em}.text-body-sm,.text-caption{font-size:14px;font-weight:400}.text-caption{line-height:1.4;letter-spacing:0}.text-h1{font-size:52px;line-height:1.15;letter-spacing:-.005em;font-weight:300}.text-h2{font-size:36px;line-height:1.25}.text-h2,.text-h3{letter-spacing:0;font-weight:300}.text-h3{font-size:32px;line-height:1.28}.text-h4{font-size:24px;line-height:1.35;letter-spacing:0;font-weight:300}.text-label{font-size:13px;line-height:1.4;letter-spacing:0;font-weight:400}.text-sm{font-size:.875rem;line-height:1.25rem}.font-normal{font-weight:400}.uppercase{text-transform:uppercase}.tabular-nums{--tw-numeric-spacing:tabular-nums;font-variant-numeric:var(--tw-ordinal) var(--tw-slashed-zero) var(--tw-numeric-figure) var(--tw-numeric-spacing) var(--tw-numeric-fraction)}.leading-relaxed{line-height:1.625}.tracking-widest{letter-spacing:.1em}.text-ink,.text-on-accent{--tw-text-opacity:1;color:rgb(20 20 20/var(--tw-text-opacity,1))}.text-on-accent\/70{color:hsla(0,0%,8%,.7)}.text-on-accent\/75{color:hsla(0,0%,8%,.75)}.text-on-accent\/80{color:hsla(0,0%,8%,.8)}.text-text{--tw-text-opacity:1;color:rgb(46 46 46/var(--tw-text-opacity,1))}.text-text-muted-accessible{--tw-text-opacity:1;color:rgb(118 118 118/var(--tw-text-opacity,1))}.text-text-secondary{--tw-text-opacity:1;color:rgb(110 110 110/var(--tw-text-opacity,1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.opacity-0{opacity:0}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-300{transition-duration:.3s}.duration-fast{transition-duration:.18s}.ease-fast{transition-timing-function:cubic-bezier(.2,0,0,1)}.ease-in-out{transition-timing-function:cubic-bezier(.4,0,.2,1)}.ease-out{transition-timing-function:cubic-bezier(0,0,.2,1)}.hover\:bg-accent:hover{--tw-bg-opacity:1;background-color:rgb(216 234 234/var(--tw-bg-opacity,1))}.hover\:bg-accent-hover:hover{--tw-bg-opacity:1;background-color:rgb(203 226 226/var(--tw-bg-opacity,1))}.hover\:bg-surface:hover{--tw-bg-opacity:1;background-color:rgb(242 242 242/var(--tw-bg-opacity,1))}.hover\:bg-surface-hover:hover{--tw-bg-opacity:1;background-color:rgb(236 236 236/var(--tw-bg-opacity,1))}.hover\:opacity-60:hover{opacity:.6}.hover\:opacity-65:hover{opacity:.65}.hover\:opacity-70:hover{opacity:.7}.hover\:opacity-75:hover{opacity:.75}.focus-visible\:outline-none:focus-visible{outline:2px solid transparent;outline-offset:2px}.focus-visible\:ring-2:focus-visible{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.focus-visible\:ring-ink:focus-visible{--tw-ring-opacity:1;--tw-ring-color:rgb(20 20 20/var(--tw-ring-opacity,1))}.focus-visible\:ring-offset-2:focus-visible{--tw-ring-offset-width:2px}.active\:scale-\[0\.98\]:active{--tw-scale-x:0.98;--tw-scale-y:0.98;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.active\:bg-accent-pressed:active{--tw-bg-opacity:1;background-color:rgb(190 217 217/var(--tw-bg-opacity,1))}.group:focus-within .group-focus-within\:pointer-events-auto{pointer-events:auto}.group:focus-within .group-focus-within\:max-w-\[420px\]{max-width:420px}.group:focus-within .group-focus-within\:pl-lg{padding-left:24px}.group:focus-within .group-focus-within\:pr-md{padding-right:12px}.group:focus-within .group-focus-within\:opacity-100{opacity:1}.group:hover .group-hover\:pointer-events-auto{pointer-events:auto}.group:hover .group-hover\:max-w-\[420px\]{max-width:420px}.group:hover .group-hover\:pl-lg{padding-left:24px}.group:hover .group-hover\:pr-md{padding-right:12px}.group:hover .group-hover\:opacity-100{opacity:1}@media (min-width:640px){.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-end{align-items:flex-end}}@media (min-width:768px){.md\:flex{display:flex}.md\:w-\[49\%\]{width:49%}.md\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.md\:flex-row{flex-direction:row}.md\:flex-row-reverse{flex-direction:row-reverse}.md\:items-center{align-items:center}.md\:justify-between{justify-content:space-between}.md\:p-3xl{padding:48px}.md\:px-6xl{padding-left:100px;padding-right:100px}.md\:py-xl{padding-top:32px;padding-bottom:32px}}@media (min-width:1024px){.lg\:col-span-5{grid-column:span 5/span 5}.lg\:col-span-6{grid-column:span 6/span 6}.lg\:col-span-7{grid-column:span 7/span 7}.lg\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}.lg\:pl-3xl{padding-left:48px}.lg\:pr-3xl{padding-right:48px}}</style>
+<style>
+@media (max-width:767px), (pointer:coarse) and (max-height:500px){
+  html{scroll-behavior:smooth}
+  .scroll-dots circle{animation:none}
+  header nav,header nav>div{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  .map-tint{filter:none}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
 </head>
 <body class="bg-background text-text font-body antialiased m-0">
 
@@ -308,7 +228,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </header>
 
     <!-- Right-side Hero Photography clipped into the exact 3 geometric windows -->
-    <img src="images/image_1.png" alt="Smiling woman with healthy natural teeth inside a modern dental clinic" class="absolute top-0 h-full object-cover object-center" style="left:16.94915%;width:83.05085%;clip-path:url(#windows-img);-webkit-clip-path:url(#windows-img);">
+    <img fetchpriority="high" decoding="async" src="images/image_1.png" alt="Smiling woman with healthy natural teeth inside a modern dental clinic" class="absolute top-0 h-full object-cover object-center" style="left:16.94915%;width:83.05085%;clip-path:url(#windows-img);-webkit-clip-path:url(#windows-img);">
 
     <!-- Exact 3-window clipPath + right-side on-image controls -->
     <svg viewBox="0 0 1062 600" preserveAspectRatio="xMaxYMax meet" xmlns="http://www.w3.org/2000/svg" class="pointer-events-none absolute inset-0 w-full h-full z-10">
@@ -384,7 +304,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <!-- 01: Right -->
       <div class="flex flex-col md:flex-row-reverse md:justify-between items-start md:items-center gap-3xl">
         <figure class="cut-frame-mirrored m-0 w-full md:w-[49%] shrink-0">
-          <img src="images/image_2.png" alt="Calm modern dental clinic reception and lounge with warm oak desk and sage walls">
+          <img loading="lazy" decoding="async" src="images/image_2.png" alt="Calm modern dental clinic reception and lounge with warm oak desk and sage walls">
         </figure>
         <div class="flex flex-col items-start gap-sm max-w-[300px]">
           <h3 data-design-text-token="h3" class="font-h3 text-h3 text-ink">Warm arrival &amp; lounge</h3>
@@ -395,7 +315,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <!-- 02: Left -->
       <div class="flex flex-col md:flex-row md:justify-between items-start md:items-center gap-3xl">
         <figure class="cut-frame m-0 w-full md:w-[49%] shrink-0">
-          <img src="images/image_3.png" alt="Serene dental treatment suite with minimalist cream chair and walnut cabinetry">
+          <img loading="lazy" decoding="async" src="images/image_3.png" alt="Serene dental treatment suite with minimalist cream chair and walnut cabinetry">
         </figure>
         <div class="flex flex-col items-start gap-sm max-w-[300px]">
           <h3 data-design-text-token="h3" class="font-h3 text-h3 text-ink">Quiet precision care</h3>
@@ -406,7 +326,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <!-- 03: Right -->
       <div class="flex flex-col md:flex-row-reverse md:justify-between items-start md:items-center gap-3xl">
         <figure class="cut-frame-mirrored m-0 w-full md:w-[49%] shrink-0">
-          <img src="images/image_4.png" alt="Modern digital dental diagnostics studio with warm wood desk and terracotta wall">
+          <img loading="lazy" decoding="async" src="images/image_4.png" alt="Modern digital dental diagnostics studio with warm wood desk and terracotta wall">
         </figure>
         <div class="flex flex-col items-start gap-sm max-w-[300px]">
           <h3 data-design-text-token="h3" class="font-h3 text-h3 text-ink">3D smile diagnostics</h3>
@@ -599,26 +519,18 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <section id="team" class="relative w-full bg-accent overflow-hidden py-5xl px-3xl md:px-6xl">
     <!-- Restyled White SVG Silk-Contour Lines & Mist Halos (flat top & bottom edges) -->
     <svg class="pointer-events-none absolute inset-0 w-full h-full block" viewBox="0 0 1440 720" preserveAspectRatio="none" aria-hidden="true">
-      <defs>
-        <filter id="teamWhiteHalo" x="-20%" y="-20%" width="140%" height="140%">
-          <feGaussianBlur stdDeviation="30"></feGaussianBlur>
-        </filter>
-        <filter id="teamLineGlow" x="-10%" y="-10%" width="120%" height="120%">
-          <feGaussianBlur stdDeviation="5"></feGaussianBlur>
-        </filter>
-      </defs>
 
       <!-- Soft white mist halos bridging flat top & bottom edges + portrait aura -->
-      <ellipse cx="320" cy="360" rx="255" ry="255" fill="#FFFFFF" fill-opacity="0.6" filter="url(#teamWhiteHalo)"></ellipse>
-      <ellipse cx="980" cy="20" rx="380" ry="110" fill="#FFFFFF" fill-opacity="0.52" filter="url(#teamWhiteHalo)"></ellipse>
-      <ellipse cx="340" cy="705" rx="360" ry="110" fill="#FFFFFF" fill-opacity="0.52" filter="url(#teamWhiteHalo)"></ellipse>
-      <ellipse cx="1280" cy="540" rx="220" ry="190" fill="#FFFFFF" fill-opacity="0.32" filter="url(#teamWhiteHalo)"></ellipse>
+      <radialGradient id="halo0"><stop offset="0.68" stop-color="#fff" stop-opacity="0.6"/><stop offset="0.84" stop-color="#fff" stop-opacity="0.30"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><ellipse cx="320" cy="360" rx="303" ry="303" fill="url(#halo0)"></ellipse>
+      <radialGradient id="halo1"><stop offset="0.67" stop-color="#fff" stop-opacity="0.52"/><stop offset="0.84" stop-color="#fff" stop-opacity="0.26"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><ellipse cx="980" cy="20" rx="428" ry="158" fill="url(#halo1)"></ellipse>
+      <radialGradient id="halo2"><stop offset="0.66" stop-color="#fff" stop-opacity="0.52"/><stop offset="0.83" stop-color="#fff" stop-opacity="0.26"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><ellipse cx="340" cy="705" rx="408" ry="158" fill="url(#halo2)"></ellipse>
+      <radialGradient id="halo3"><stop offset="0.62" stop-color="#fff" stop-opacity="0.32"/><stop offset="0.81" stop-color="#fff" stop-opacity="0.16"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><ellipse cx="1280" cy="540" rx="268" ry="238" fill="url(#halo3)"></ellipse>
 
       <!-- Soft ribbon halo following the parallel contour flow -->
-      <path d="M1080,-20 C960,180 780,310 540,420 C340,512 180,600 80,740" fill="none" stroke="#FFFFFF" stroke-width="72" stroke-opacity="0.3" filter="url(#teamWhiteHalo)"></path>
+      <path d="M1080,-20 C960,180 780,310 540,420 C340,512 180,600 80,740" fill="none" stroke="#FFFFFF" stroke-width="120" stroke-opacity="0.07"></path><path d="M1080,-20 C960,180 780,310 540,420 C340,512 180,600 80,740" fill="none" stroke="#FFFFFF" stroke-width="96" stroke-opacity="0.07"></path><path d="M1080,-20 C960,180 780,310 540,420 C340,512 180,600 80,740" fill="none" stroke="#FFFFFF" stroke-width="72" stroke-opacity="0.07"></path><path d="M1080,-20 C960,180 780,310 540,420 C340,512 180,600 80,740" fill="none" stroke="#FFFFFF" stroke-width="48" stroke-opacity="0.07"></path>
 
       <!-- Parallel Silk-Contour Ripples (solid, dashed, and micro-dotted lines) -->
-      <path d="M1080,0 C960,190 780,315 540,422 C345,510 190,595 95,720" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-opacity="0.35" filter="url(#teamLineGlow)"></path>
+      <path d="M1080,0 C960,190 780,315 540,422 C345,510 190,595 95,720" fill="none" stroke="#FFFFFF" stroke-width="12" stroke-opacity="0.12"></path><path d="M1080,0 C960,190 780,315 540,422 C345,510 190,595 95,720" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-opacity="0.22"></path>
       <path d="M1080,0 C960,190 780,315 540,422 C345,510 190,595 95,720" fill="none" stroke="#FFFFFF" stroke-width="1.35" stroke-opacity="0.9"></path>
 
       <path d="M1140,0 C1015,200 830,330 585,442 C385,532 225,612 145,720" fill="none" stroke="#FFFFFF" stroke-width="1" stroke-dasharray="6 8" stroke-opacity="0.7"></path>
@@ -636,7 +548,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <div class="lg:col-span-5 flex flex-col items-center">
         <div class="relative w-full max-w-[420px]">
           <figure class="portrait-tooth m-0 w-full bg-surface relative">
-            <img src="images/image_5.png" alt="Dr. Elena Vance, DDS, Founder and Lead Cosmetic Dentist at Aurelia Dental">
+            <img loading="lazy" decoding="async" src="images/image_5.png" alt="Dr. Elena Vance, DDS, Founder and Lead Cosmetic Dentist at Aurelia Dental">
           </figure>
         </div>
       </div>
@@ -774,7 +686,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <!-- Card 1 -->
         <article class="review-slide-card flex flex-col gap-lg">
           <figure class="cut-frame m-0">
-            <img src="images/image_6.png" alt="Smiling patient Hannah Miller after porcelain veneers" style="object-position:center">
+            <img loading="lazy" decoding="async" src="images/image_6.png" alt="Smiling patient Hannah Miller after porcelain veneers" style="object-position:center">
           </figure>
           <div class="flex flex-col gap-xs">
             <h3 data-design-text-token="h4" class="font-h4 text-h4 text-ink">Hannah Miller</h3>
@@ -787,7 +699,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <!-- Card 2 -->
         <article class="review-slide-card flex flex-col gap-lg">
           <figure class="cut-frame m-0">
-            <img src="images/image_7.png" alt="Smiling patient Daniel Brooks after dental implants" style="object-position:center">
+            <img loading="lazy" decoding="async" src="images/image_7.png" alt="Smiling patient Daniel Brooks after dental implants" style="object-position:center">
           </figure>
           <div class="flex flex-col gap-xs">
             <h3 data-design-text-token="h4" class="font-h4 text-h4 text-ink">Daniel Brooks</h3>
@@ -800,7 +712,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <!-- Card 3 -->
         <article class="review-slide-card flex flex-col gap-lg">
           <figure class="cut-frame m-0">
-            <img src="images/image_8.png" alt="Smiling patient Sofia Alvarez after root canal therapy" style="object-position:center">
+            <img loading="lazy" decoding="async" src="images/image_8.png" alt="Smiling patient Sofia Alvarez after root canal therapy" style="object-position:center">
           </figure>
           <div class="flex flex-col gap-xs">
             <h3 data-design-text-token="h4" class="font-h4 text-h4 text-ink">Sofia Alvarez</h3>
@@ -813,7 +725,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <!-- Card 4 (Page 2) -->
         <article class="review-slide-card hidden flex-col gap-lg">
           <figure class="cut-frame m-0">
-            <img src="images/image_9.png" alt="Smiling patient Marcus Chen after clear aligners" style="object-position:center">
+            <img loading="lazy" decoding="async" src="images/image_9.png" alt="Smiling patient Marcus Chen after clear aligners" style="object-position:center">
           </figure>
           <div class="flex flex-col gap-xs">
             <h3 data-design-text-token="h4" class="font-h4 text-h4 text-ink">Marcus Chen</h3>
@@ -826,7 +738,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <!-- Card 5 (Page 2) -->
         <article class="review-slide-card hidden flex-col gap-lg">
           <figure class="cut-frame m-0">
-            <img src="images/image_10.png" alt="Smiling patient Claire Bennett after enamel whitening" style="object-position:center">
+            <img loading="lazy" decoding="async" src="images/image_10.png" alt="Smiling patient Claire Bennett after enamel whitening" style="object-position:center">
           </figure>
           <div class="flex flex-col gap-xs">
             <h3 data-design-text-token="h4" class="font-h4 text-h4 text-ink">Claire Bennett</h3>
@@ -839,7 +751,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <!-- Card 6 (Page 2) -->
         <article class="review-slide-card hidden flex-col gap-lg">
           <figure class="cut-frame m-0">
-            <img src="images/image_11.png" alt="Natural healthy smile" style="object-position:center">
+            <img loading="lazy" decoding="async" src="images/image_11.png" alt="Natural healthy smile" style="object-position:center">
           </figure>
           <div class="flex flex-col gap-xs">
             <h3 data-design-text-token="h4" class="font-h4 text-h4 text-ink">Nadia Patel</h3>
@@ -869,7 +781,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
         <!-- Left 7-Col Tall Mirrored Cut-Frame Map -->
         <div class="lg:col-span-7 relative map-cut-frame-mirrored bg-surface min-h-[460px]">
-          <iframe title="Aurelia Dental — Google Map" src="https://maps.google.com/maps?q=2450+Fillmore+Street,+San+Francisco,+CA+94115&amp;t=&amp;z=15&amp;ie=UTF8&amp;iwloc=&amp;output=embed" class="w-full h-full min-h-[460px] border-0 map-tint" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+          <iframe title="Aurelia Dental — Google Map" data-src="https://maps.google.com/maps?q=2450+Fillmore+Street,+San+Francisco,+CA+94115&amp;t=&amp;z=15&amp;ie=UTF8&amp;iwloc=&amp;output=embed" class="w-full h-full min-h-[460px] border-0 map-tint" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
           </iframe>
         </div>
 
@@ -934,15 +846,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <footer class="relative w-full bg-accent pt-5xl pb-3xl px-3xl md:px-6xl overflow-hidden">
     <!-- Subtle White Mist Halos & SVG Silk-Contour Ripples -->
     <svg class="pointer-events-none absolute inset-0 w-full h-full" viewBox="0 0 1280 460" fill="none" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <defs>
-        <filter id="footerMist" x="-25%" y="-25%" width="150%" height="150%">
-          <feGaussianBlur stdDeviation="44"></feGaussianBlur>
-        </filter>
-      </defs>
       <!-- Soft Mist Halos -->
-      <ellipse cx="180" cy="360" rx="220" ry="140" fill="#FFFFFF" fill-opacity="0.48" filter="url(#footerMist)"></ellipse>
-      <circle cx="960" cy="120" r="170" fill="#FFFFFF" fill-opacity="0.52" filter="url(#footerMist)"></circle>
-      <ellipse cx="640" cy="240" rx="240" ry="120" fill="#FFFFFF" fill-opacity="0.32" filter="url(#footerMist)"></ellipse>
+      <radialGradient id="halo4"><stop offset="0.44" stop-color="#fff" stop-opacity="0.48"/><stop offset="0.72" stop-color="#fff" stop-opacity="0.24"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><ellipse cx="180" cy="360" rx="290.4" ry="210.4" fill="url(#halo4)"></ellipse>
+      <radialGradient id="halo5"><stop offset="0.41" stop-color="#fff" stop-opacity="0.52"/><stop offset="0.71" stop-color="#fff" stop-opacity="0.26"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><ellipse cx="960" cy="120" rx="240.4" ry="240.4" fill="url(#halo5)"></ellipse>
+      <radialGradient id="halo6"><stop offset="0.44" stop-color="#fff" stop-opacity="0.32"/><stop offset="0.72" stop-color="#fff" stop-opacity="0.16"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><ellipse cx="640" cy="240" rx="310.4" ry="190.4" fill="url(#halo6)"></ellipse>
 
       <!-- Delicate Silk-Contour Lines -->
       <path d="M-80 90 C 260 30, 540 170, 900 100 C 1100 60, 1240 110, 1360 75" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="1.2"></path>
@@ -1120,7 +1027,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           toggle(card, after.includes(card));
           card.style.order = after.indexOf(card);
         });
-        if (!animate) return;
+        if (!animate) {
+          if (!matchMedia('(prefers-reduced-motion: reduce)').matches) track.animate?.([{ opacity: 0.35 }, { opacity: 1 }], 220);
+          return;
+        }
         sliding = true;
         toggle(out, true);
         Object.assign(out.style, { position: 'absolute', left: box.left + 'px', top: box.top + 'px', width: box.width + 'px' });
@@ -1261,14 +1171,40 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
 
 
-<iframe data-snapdom-internal aria-hidden="true" style="position: absolute; left: -9999px; top: 0px; width: 0px; height: 0px; border: 0px; visibility: hidden; pointer-events: none;"></iframe><iframe data-snapdom-internal aria-hidden="true" style="position: absolute; left: -9999px; top: 0px; width: 0px; height: 0px; border: 0px; visibility: hidden; pointer-events: none;"></iframe>
+
 <style>html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}</style>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
 <script>
 (function () {
-  if (!window.gsap || !window.ScrollTrigger || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  // "Contact us" works on every device
+  document.querySelector('[data-component-id="button-primary"]').addEventListener('click', () => {
+    document.querySelector('.m-menu a[href="#find-us"]').click();
+  });
+
+  // Google Map: request it only when the visitor gets close
+  const map = document.querySelector('iframe[data-src]');
+  const loadMap = () => { map.src = map.dataset.src; };
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { loadMap(); io.disconnect(); } }, { rootMargin: '400px' });
+    io.observe(map);
+  } else loadMap();
+
+  // Phones and reduced-motion users never download the animation libraries
+  const root = document.documentElement;
+  if (!root.classList.contains('motion-wait')) return;
+  const load = (src) => new Promise((ok, fail) => {
+    const el = document.createElement('script');
+    el.src = src; el.async = false; el.onload = ok; el.onerror = fail;
+    document.body.appendChild(el);
+  });
+  Promise.all([
+    load('https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js'),
+    load('https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js'),
+    load('https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js').catch(() => {})
+  ]).then(initMotion).catch(() => root.classList.remove('motion-wait'));
+
+  function initMotion() {
+  document.documentElement.classList.remove('motion-wait');
+  if (!window.gsap || !window.ScrollTrigger) return;
   gsap.registerPlugin(ScrollTrigger);
   const $ = (s, c = document) => c.querySelector(s);
   const $$ = (s, c = document) => Array.from(c.querySelectorAll(s));
@@ -1293,7 +1229,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     .from($('header > div', hero), { y: -20, autoAlpha: 0, duration: 0.9, clearProps: clear }, 0.3)
     .from(copy.children, { y: 36, autoAlpha: 0, duration: 1, stagger: 0.12, clearProps: clear }, 0.45)
     .from($$(':scope > svg circle, :scope > svg rect', hero), { autoAlpha: 0, duration: 0.5, stagger: 0.07 }, 1.2);
-  const isPhone = matchMedia('(max-width: 767px)').matches;
+  const isPhone = false; // this function never runs on phones
   (isPhone ? [[0, 0.35], [0.3, 0]] : [[0, -0.5], [0, 1.1], [0.35, 0]]).forEach(([x, y], i) => {
     const shape = $$(isPhone ? '#windows-m path' : '#windows-img path')[i], pos = { x, y };
     const draw = () => shape.setAttribute('transform', `translate(${pos.x} ${pos.y})`);
@@ -1361,8 +1297,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
   /* Footer */
   reveal($$('footer .lg\\:col-span-6 > *'), 'footer', { scrollTrigger: { trigger: 'footer', start: 'top 90%', once: true } });
-  $$('footer ellipse, footer circle[filter], #faq svg circle[fill]').forEach((el, i) =>
-    gsap.to(el, { x: i % 2 ? -30 : 30, y: i % 2 ? 18 : -18, duration: 7 + i, ease: 'sine.inOut', yoyo: true, repeat: -1 }));
+  $$('footer ellipse, #faq svg circle[fill]').forEach((el, i) =>
+    gsap.to(el, { x: i % 2 ? -30 : 30, y: i % 2 ? 18 : -18, duration: 7 + i, ease: 'sine.inOut', yoyo: true, repeat: -1,
+      scrollTrigger: { trigger: el.closest('footer, section'), toggleActions: 'play pause resume pause' } }));
 
   /* Flowing dashed contours (whole dash periods, so the loop never jumps) */
   $$('#team, #faq, footer').forEach(sec => $$('svg path[stroke-dasharray]', sec).forEach(p => {
@@ -1383,10 +1320,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     cta.addEventListener('mouseup', () => gsap.to(cta, { scale: 1, duration: 0.3 }));
     cta.addEventListener('mouseleave', () => gsap.to(cta, { x: 0, y: 0, scale: 1, duration: 0.7, ease: 'elastic.out(1, 0.4)' }));
   }
-  // Contact us goes to the address / contact section
-  cta.addEventListener('click', () => $('.m-menu a[href="#find-us"]').click());
+  if (document.readyState === 'complete') ScrollTrigger.refresh();
+  else addEventListener('load', () => ScrollTrigger.refresh());
 
-  addEventListener('load', () => ScrollTrigger.refresh());
+  }
 })();
 </script>
 </body></html>
