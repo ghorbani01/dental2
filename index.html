@@ -225,9 +225,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 @media (max-width:767px){
   body>section:first-of-type>img{top:auto!important;bottom:0!important;height:70%!important;width:calc(100% + 3px)!important;max-width:none!important}
   body>section:first-of-type>div.z-20>div:nth-child(2){gap:14px!important}
-  body>section:first-of-type h1{font-size:36px!important;line-height:1.12!important}
-  body>section:first-of-type p{font-size:13px!important;line-height:1.5!important}
-  body>section:first-of-type [data-component-id="button-primary"]{height:44px!important}
+  body>section:first-of-type h1{font-size:clamp(28px,8.4vw,36px)!important;line-height:1.12!important}
+  body>section:first-of-type p{font-size:clamp(12px,3.1vw,13.5px)!important;line-height:1.55!important}
+  body>section:first-of-type [data-component-id="button-primary"]{height:40px!important;padding:0 22px!important;border-radius:16px!important}
+  body>section:first-of-type [data-component-id="button-primary"] span{font-size:16px}
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  header>div>a{gap:10px!important}
+  header>div>a>span:first-child{width:clamp(30px,8.4vw,36px)!important;height:clamp(30px,8.4vw,36px)!important}
+  header>div>a>span:last-child{font-size:clamp(11.5px,3.1vw,13px)!important}
   body>section:first-of-type .pt-xs{padding-top:0!important}
   /* footer: two link columns side by side, copyright and Back to top on one row */
   footer.bg-accent .sm\:grid-cols-2{grid-template-columns:max-content minmax(0,1fr)!important;column-gap:clamp(24px,8vw,36px)!important;align-items:start}
@@ -1172,36 +1177,29 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         }).join('') + 'Z';
       };
       const fitHero = () => {
-        if (!phone.matches) { copyEl.style.marginTop = ''; return; }
         const wrap = copyEl.querySelector('.pt-xs');
         wrap.style.marginTop = '';
-        const W = heroEl.clientWidth, H = heroEl.clientHeight, h = copyEl.offsetHeight - 29;
-        if (!W || !H || !h) return;
-        const HEAD = 72;
-        // push the copy lower (less on short phones)
-        const top = HEAD + Math.min(56, Math.max(12, (H - HEAD - h) * .12));
-        copyEl.style.marginTop = top + 'px';
-        const boxTop = .3 * H, bh = .7 * H;    // photo: bottom 70% of the hero
-        // shared top line for the bottom and right shapes
-        const y = Math.max(top + h + 16 - boxTop, 0);
-        const windows = [
-          [[0, y + .3 * bh], [.52 * W, y], [.68 * W, y], [W, y + .3 * bh, 0], [W, bh, 0], [0, bh, 0]],
-          [[.73 * W, y], [W, y, 0], [W, y + .25 * bh, 0]]
-        ];
-        const btn = copyEl.querySelector('button');
-        const right = btn.offsetLeft + btn.offsetWidth;
-        const room = .3 * bh * Math.max(1 - right / (.52 * W), 0);
-        // title a little higher; button top sits on the shapes' top line
-        const titleTop = Math.max(HEAD + 8, top + Math.max(-10, Math.min(40, room - 17)) - 16);
+        copyEl.style.marginTop = '';
+        if (!phone.matches) return;
+        const W = heroEl.clientWidth, H = heroEl.clientHeight;
+        if (!W || !H) return;
+        const HEAD = 72, btn = copyEl.querySelector('button');
+        wrap.style.marginTop = '6px';                        // same paragraph-to-button gap on every phone
+        const toButton = wrap.offsetTop - copyEl.offsetTop;  // title top to button top
+        const titleTop = Math.min(140, Math.max(HEAD + 12, .36 * H - toButton));
         copyEl.style.marginTop = titleTop + 'px';
-        wrap.style.marginTop = Math.max(0, boxTop + y - titleTop - (wrap.offsetTop - copyEl.offsetTop)) + 'px';
-        // on small phones start the flat edge a bit further right so it clears the button
-        const flat = Math.min(.66 * W, Math.max(.52 * W, right / (1 - Math.min(.5, 46 / (.3 * bh)))));
-        windows[0][1] = [flat, y];
-        const end = Math.max(.68 * W, flat + .08 * W);
-        windows[0][2] = [end, y];
-        windows[1][0] = [end + .05 * W, y];
-        windows.forEach((pts, i) => shapes[i].setAttribute('d', roundedPath(pts, W, bh, 22)));
+        const boxTop = .3 * H, bh = .7 * H;                  // photo: bottom 70% of the hero
+        const y = Math.max(titleTop + toButton - boxTop, 0); // shapes' top line = button top
+        const rise = .43 * W, drop = .37 * W;                // same angles on every width
+        const right = btn.offsetLeft + btn.offsetWidth;
+        // keep the diagonal clear of the button
+        const flat = Math.min(.64 * W, Math.max(.52 * W, right / (1 - (btn.offsetHeight + 6) / rise)));
+        const end = Math.max(.68 * W, flat + .09 * W);
+        const windows = [
+          [[0, y + rise], [flat, y], [end, y], [W, y + rise, 0], [W, bh, 0], [0, bh, 0]],
+          [[end + .05 * W, y], [W, y, 0], [W, y + drop, 0]]
+        ];
+        windows.forEach((pts, i) => shapes[i].setAttribute('d', roundedPath(pts, W, bh, .056 * W)));
       };
       const watcher = new ResizeObserver(fitHero);
       watcher.observe(heroEl);
